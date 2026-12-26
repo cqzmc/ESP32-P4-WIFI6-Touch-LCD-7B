@@ -13,7 +13,8 @@ from speaker import build_speaker,PARAMETERS as SPEAKER_PARAMETERS,SKIN
 from stand import build_stand,to_print,PARAMETERS as STAND_PARAMETERS
 from wall_mount import build_wall_mount,to_print as wall_to_print,PARAMETERS as WALL_PARAMETERS
 from evidence import model_sources,stl_inputs
-from screen_geometry import SCREEN,CAMERA,flex_reliefs,camera_relief,camera_cover,camera_cover_slot
+from screen_geometry import SCREEN,CAMERA,flex_reliefs,camera_relief,shell_blank
+from side_controls import controls,PARAMETERS as CONTROL_PARAMETERS
 from wire_route import (board_plug_recess,board_wire_channel,BOARD_PLUG_XY,CHANNEL_WIDTH,
                         PLUG_WALL_LAND,PLUG_POCKET_HEIGHT,PLUG_ALLOWANCE)
 
@@ -26,8 +27,12 @@ P.update(SPEAKER_PARAMETERS)
 P.update(STAND_PARAMETERS)
 P.update(WALL_PARAMETERS)
 P.update(SCREEN)
+P.pop('usb_c_recess',None)
+for _old in ('slider_beam_width','control_root_z'):P.pop(_old,None)
+P.update(CONTROL_PARAMETERS)
 P.update(pod_gap=SPEC['face_z']-SPEC['case_back_z'])
 P.pop('camera_slot',None);P.pop('camera_slot_centre_z',None)
+P.pop('camera_cover_top_round',None)
 P.update(CAMERA)
 P.update(flex_relief='Both touch and LCD FPC notches open through the screen face; complete FPC geometry retained',
          speaker_plug_pocket=[12,PLUG_POCKET_HEIGHT,2.6],speaker_plug_xy=list(BOARD_PLUG_XY),
@@ -36,17 +41,18 @@ P.update(flex_relief='Both touch and LCD FPC notches open through the screen fac
          speaker_wire_channel_width=CHANNEL_WIDTH,speaker_wire_channel_depth=2.5,
          shell_rear_skin_recessed=1.2,shell_side_wall_thinned=2.0,shell_top_wall_thinned=2.235,
          shell_rib_top_z=15.8,shell_rib_width=1.25,
-         physical_status='Glass fit confirmed by physical prototype; slim speaker, swept stand, camera hood, ribbed shell and wall plate await physical recheck')
+         physical_status='Glass fit confirmed by physical prototype; slim speaker, swept stand, camera hood, raised bezel, integral controls and close-fit sockets and wall plate await physical recheck')
 P['interface']=SPEC.copy()
 P['stand_hook_y']=-28.0
 P['speaker_hook_head_width']=8.0
 
 
-print('Screen shell: ribbed lightweight body, narrowed camera hood, gravity mounts',flush=True)
-body=rr(P['width'],P['height'],5,0,22,y=.5)
+print('Screen shell: ribbed lightweight body, blended camera crown, gravity mounts',flush=True)
+body=shell_blank(P)
 body=body.cut(box(165.08,P['pocket_height'],2.9,y=.5,z=-1)).cut(
     box(P['core_width'],P['core_height'],16.5,y=P['core_y'],z=1.9))
-lead=(cq.Workplane('XY',origin=(0,.5,-.01)).rect(166.28,P['front_mouth_height'])
+lead=(cq.Workplane('XY',origin=(0,.5,-1)).rect(166.28,P['front_mouth_height'])
+      .workplane(offset=.99).rect(166.28,P['front_mouth_height'])
       .workplane(offset=.31).rect(165.68,P['front_lip_pocket_height'])
       .workplane(offset=.30).rect(165.08,P['pocket_height']).loft(ruled=True).val())
 body=body.cut(lead)
@@ -61,6 +67,8 @@ wall_chamfer=(cq.Workplane('XY',origin=(0,P['core_y'],2.2)).rect(P['core_width']
               .workplane(offset=2.4).center(0,CY_THIN-P['core_y']).rect(W_THIN,H_THIN)
               .loft(ruled=True).val())
 wall_cavity=rr(W_THIN,H_THIN,3.,4.55,13.85,0,CY_THIN)
+# Clip the square loft at the same corner radius as the straight side wall.
+wall_chamfer=wall_chamfer.intersect(rr(W_THIN,H_THIN,3.,2.,3.,0,CY_THIN))
 body=body.cut(wall_chamfer).cut(wall_cavity)
 for relief in flex_reliefs().values():body=body.cut(relief)
 # Recess non-functional rear floor areas from 3.6 mm down to 1.2 mm solid skin
@@ -108,22 +116,11 @@ for x,y in [(-78,-43.5),(-78,45.50005),(78.00009,-43.5),(78.00009,45.50005)]:
     body=body.fuse(cq.Solid.makeCylinder(4,3.7,cq.Vector(x,y,14.8)))
     body=body.cut(cq.Solid.makeCylinder(1.4,8,cq.Vector(x,y,14.7)))
     body=body.cut(cq.Solid.makeCylinder(2.6,2.2,cq.Vector(x,y,20)))
-for x,y,z,w,h in [(84,-33.915,9.97,12.4,6.4),(84,-18.65005,9.97,12.4,6.4),
-                  (84,.1,10.8,16.8,10.6),(84,34.4178,9.45,14.2,7.4),(-84,33.80051,10.45,17.2,7.4)]:
-    opening=(cq.Workplane('YZ',origin=(x-6,y,z)).sketch().rect(w,h).vertices()
-             .fillet(1).finalize().extrude(12).val());body=body.cut(opening)
+body=controls(body)
 for x,y,z,w,h,r in [(2.13,-44,10.1,19,6.2,.8)]:
     opening=(cq.Workplane('XZ',origin=(x,y,z)).sketch().rect(w,h).vertices().fillet(r)
              .finalize().extrude(14).val());body=body.cut(opening)
 body=body.cut(camera_relief())
-# Raised arched hood over the camera slot. It is added after the relief cut so the
-# relief cannot shave the closed ridge; only the front wall gets its own slot.
-# The hood covers the front of the top edge only, so the flat area over the
-# camera is gone and the rim behind it stays flush with the shell.
-TOP_Y=P['height']/2+P['enclosure_y']
-body=body.fuse(camera_cover(TOP_Y,P['depth'])).clean()
-if CAMERA['camera_cover_front']=='closed':
-    body=body.cut(camera_cover_slot(TOP_Y)).clean()
 for x in [-68,68]:body=body.cut(cq.Solid.makeCylinder(1.6,4.3,cq.Vector(x,-44.9,17.9)))
 # 4 clean wider ventilation slots (22 x 2.4 mm) clear of X=0 and X=±36 ribs:
 # larger total open area than the old 18 small holes with far fewer wall loops.
@@ -153,7 +150,7 @@ report={'revision':'current','parameters':P,'parts':{},
                  'Speaker slides down. Screen moves down onto the reversed desk stand or flush wall-mount backplate.',
                  'Four one-piece printable parts: shell, speaker pod, desk stand, and flush wall-mount backplate (desk stand and wall mount share the lower gravity row).',
                  'Complete lower mounting apertures are covered by integral pads on both stand and wall mount.',
-                 'Physical prototype confirms glass fit; the narrowed camera hood, ribbed lightened shell, flush wall-mount backplate and other corrected features require a physical recheck.']}
+                 'Physical prototype confirms glass fit; the blended camera crown, ribbed lightened shell, flush wall-mount backplate and other corrected features require a physical recheck.']}
 for name,shape in parts.items():
     print('Export',name,flush=True)
     assert shape.isValid() and len(shape.Solids())==1,(name,len(shape.Solids()))

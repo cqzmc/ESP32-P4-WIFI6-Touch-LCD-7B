@@ -36,6 +36,7 @@ PROCESS_OVERRIDES = {
     'compatible_printers': [MACHINE_NAME],
     'enable_support': '0',
     'bridge_no_support': '1',
+    'wall_generator': 'arachne',
     'layer_height': '0.2',
     'wall_loops': '4',
     'sparse_infill_density': '15%',
@@ -120,6 +121,7 @@ def main():
                                 'filament_type = ' + expected_type,
                                 'printer_model = Bambu Lab X2D',
                                 'wall_loops = 4',
+                                'wall_generator = arachne',
                                 'sparse_infill_density = 15%',
                                 'sparse_infill_pattern = gyroid',
                                 'layer_height = 0.2'):

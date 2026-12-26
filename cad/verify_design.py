@@ -4,6 +4,7 @@ import json, math
 import cadquery as cq
 from fit_reference import assembled_screen_component,reference_notes
 from primitives import box,rr
+from check_controls import check_controls
 from interface import SPEC,receiver,flat_adapter as tile
 from wire_route import (wire_envelope,board_wire_envelope,board_plug_envelope,
                         BOARD_PLUG_XY,PLUG_WALL_LAND)
@@ -55,18 +56,21 @@ board=cq.Compound.makeCompound(components)
 candidates=[]
 for component in components:
     b=component.BoundingBox()
-    inside=(b.xmin>-82.44 and b.xmax<82.44 and b.ymin>-47.95 and b.ymax<49.95
+    inside=(b.xmin>-80.65 and b.xmax<82.44 and b.ymin>-47.95 and b.ymax<49.95
             and b.zmin>1.9 and b.zmax<14.79)
     if not inside:candidates.append(component)
 print('Exact screen/case candidates',len(candidates),'of',len(components),flush=True)
-check('installed_screen_vs_case',cq.Compound.makeCompound(candidates),body)
+# The preloaded fork seats on the supplied slide switch. Use the complete
+# deformed shell here. The other checks use the free, printable solid.
+assembled_case=check_controls(body,components,checks)
+check('installed_screen_vs_case',cq.Compound.makeCompound(candidates),assembled_case)
 check('complete_touch_fpc_and_glass_vs_case',components[1337],body)
 check('complete_lcd_fpc_and_metal_vs_case',components[1338],body)
 # Independent ribbon-entry allowances cross the glass-seat edge all the way
 # from the open front into the recess. The previous LCD roof blocked this path
 # even though the installed vendor FPC posed no interference.
 for name,x,width in [('touch',-64.,19.),('lcd',.5,29.)]:
-    check(f'{name}_fpc_front_entry_open',box(width,1.6,10,x,-49.7,-.1),body)
+    check(f'{name}_fpc_front_entry_open',box(width,1.6,10.6,x,-49.7,-.7),body)
 check('speaker_vs_screen',pod,board)
 check('pedestal_vs_screen',stand,board)
 check('pedestal_vs_speaker',stand,pod)
@@ -254,8 +258,8 @@ for name,shape in [('speaker',pod),('pedestal',stand),('wall_mount',wall_mount)]
 # The slot is 10 mm wide at the screen face, but the 0.8 mm rear corner fillet
 # necks the bottom of the pocket down to 8.4 mm. Probe both sections: the
 # nominal entry and the guaranteed throat that the ribbon must pass through.
-nominal_entry=box(10,6,1.9,0,53.67,-.1)
-throat=box(8.4,6,9.9,0,53.67,-.1)
+nominal_entry=box(10,6,2.5,0,53.67,-.7)
+throat=box(8.4,6,10.5,0,53.67,-.7)
 entry_block=nominal_entry.intersect(body).Volume()
 throat_block=throat.intersect(body).Volume()
 checks['camera_front_entry_open']={'nominal_entry_mm3':round(entry_block,7),
@@ -265,34 +269,37 @@ rear_web=box(20,1,11.8,0,51.5,10.2)
 missing=rear_web.cut(body).Volume()
 # The shoulders beside the slot are the cover over the camera area: they must
 # stay solid from the screen face all the way to the back.
-shoulders=box(6,1,22,8,51.5,0).fuse(box(6,1,22,-8,51.5,0))
+shoulders=box(6,1,22.6,8,51.5,-.6).fuse(box(6,1,22.6,-8,51.5,-.6))
 shoulder_missing=shoulders.cut(body).Volume()
 # The raised hood over the camera: side walls, closed ridge and rear flank must
 # all be solid, and the cavity in front of them must stay clear for the camera.
 TOP_Y=53.085
 CW=CAMERA['camera_cover_width'];CD=CAMERA['camera_cover_depth']
 CH=CAMERA['camera_cover_height'];CT=CAMERA['camera_cover_wall']
-CR=CAMERA['camera_cover_top_round']
-hood=box(CT,CH-CR,CD,-(CW-CT)/2,TOP_Y+(CH-CR)/2,0).fuse(box(CT,CH-CR,CD,(CW-CT)/2,TOP_Y+(CH-CR)/2,0))
-hood=hood.fuse(box(CW-2*CR,CT,CD,0,TOP_Y+CH-CT/2,0))
+# Independently require the original 14 mm wide structural core and R1 cavity.
+CORE=14.;CR=3.
+hood=box(CT,CH-CR,CD,-(CORE-CT)/2,TOP_Y+(CH-CR)/2,0).fuse(box(CT,CH-CR,CD,(CORE-CT)/2,TOP_Y+(CH-CR)/2,0))
+hood=hood.fuse(box(CORE-2*CR,CT,CD,0,TOP_Y+CH-CT/2,0))
 hood_missing=hood.cut(body).Volume()
-# The rear flank slopes smoothly back to the rim at Z=ENCLOSURE_DEPTH. Sample it:
+# The rear flank slopes smoothly back to the rim at the Z=21 rear bevel. Sample it:
 # the wall has to be filled just under that surface and there must be no flat plateau
 # above it, so the raised area really does end in a support-free slope.
 flank_missing=0.;flank_over=0.
-for z in [14.,18.,21.]:
-    top=TOP_Y+CH*(ENCLOSURE_DEPTH-z)/(ENCLOSURE_DEPTH-CD)
-    inside=box(CW-2*CR,.5,.5,0,top-.55,z-.25)
-    outside=box(CW-2*CR,1.,.5,0,top+.85,z-.25)
+for z in [14.,18.,20.,21.]:
+    top=TOP_Y+CH*(21.-z)/(21.-CD)
+    inside=box(CORE-2*CR,.5,.5,0,top-.55,z-.25)
+    outside=box(CORE-2*CR,1.,.5,0,top+.85,z-.25)
     flank_missing+=inside.cut(body).Volume()
     flank_over+=outside.intersect(body).Volume()
 # The whole arched hood body must be present, ridge and flank included.
-hood_shape_missing=camera_cover(TOP_Y,ENCLOSURE_DEPTH).cut(body).Volume()
+# The last 0.45 mm of the front face has a rolled edge.
+hood_profile=camera_cover(TOP_Y,ENCLOSURE_DEPTH).intersect(box(32,12,22,0,57,0))
+hood_shape_missing=hood_profile.cut(body).Volume()
 # Inner cavity clears the 8.5 x 8.5 mm camera head (5.5 mm above rim) plus margin,
 # and matches the inner rounded arch corners (r_in = CR - CT).
 r_in=max(0.,CR-CT)
-cavity=box(CW-2*CT,CH-CT-r_in,CD,0,TOP_Y+(CH-CT-r_in)/2,0).fuse(
-    box(CW-2*CT-2*r_in,CH-CT,CD,0,TOP_Y+(CH-CT)/2,0))
+cavity=box(CORE-2*CT,CH-CT-r_in,CD,0,TOP_Y+(CH-CT-r_in)/2,0).fuse(
+    box(CORE-2*CT-2*r_in,CH-CT,CD,0,TOP_Y+(CH-CT)/2,0))
 cavity_blocked=cavity.intersect(body).Volume()
 checks['camera_notch_preserves_rear_web']={'missing_mm3':round(missing,7),
     'shoulders_missing_mm3':round(shoulder_missing,7),
@@ -303,14 +310,40 @@ checks['camera_notch_preserves_rear_web']={'missing_mm3':round(missing,7),
     'cavity_blocked_mm3':round(cavity_blocked,7),
     'slot_width_mm':10.,'slot_depth_mm':10.,'rear_web_depth_mm':11.8,
     'cover_height_mm':CH,'cover_width_mm':CW,'cover_depth_mm':CD,'cover_wall_mm':CT,
-    'cover_top_round_mm':CR,
+    'crown_flat_mm':8.,'core_width_mm':CORE,'cavity_top_round_mm':1.,
     'pass':missing<.001 and shoulder_missing<.001 and hood_missing<.001
             and flank_missing<.001 and flank_over<.001
             and hood_shape_missing<.001 and cavity_blocked<.001}
 print('camera_notch_preserves_rear_web',checks['camera_notch_preserves_rear_web'],flush=True)
+# A nominal 8.5 mm camera head reaches 5.5 mm above the rim during insertion.
+check('camera_head_entry',box(8.5,8.5,9.7,0,54.335,-.7),body)
+# Confirm four continuous front lands against the glass datum, including both
+# narrow lower FPC sections. Do not infer the stand-off from the hood height.
+lands=cq.Compound.makeCompound([box(.85,89,.60,x,.5,-.6) for x in [-84.1,84.1]]+
+    [box(160,.7,.60,0,-51.15,-.6)]+[box(73,1.,.6,x,51.55,-.6) for x in [-42,42]])
+lost=lands.cut(body).Volume()
+rise=components[1337].BoundingBox().zmin-body.BoundingBox().zmin
+checks['bezel_above_glass']={'rise_mm':round(rise,4),'missing_mm3':round(lost,6),
+    'pass':lost<.001 and abs(rise-.6)<.001}
+
+# Close-fit plug allowances. Include the recessed barrel, not only the metal tip.
+for name,x,y,z,w,h in [('usb_c1',81.682,-33.915,10.47,12,6),
+                       ('usb_c2',81.682,-18.65005,10.47,12,6),
+                       ('usb_a',82.,.1,12.25,16,8.8)]:
+    probe=(cq.Workplane('YZ',origin=(x,y,z)).sketch().rect(w,h)
+           .vertices().fillet(1.).finalize().extrude(6).val())
+    check(f'{name}_plug_access',probe,body)
+web=box(1.85,2.,6.,84.475,-26.282525,7.47)
+missing=web.cut(body).Volume()
+checks['usb_c_divider']={'missing_mm3':round(missing,7),'pass':missing<.001}
+# Separate, solid lands between the three sockets.
+land=box(1.85,3.8,5.,84.475,-10.28,8.4)
+lost=land.cut(body).Volume()
+checks['usb_a_c_land']={'land_width_mm':3.8,'missing_mm3':round(lost,7),'pass':lost<.001}
+
 # The STEP's two glass outlines plus 0.1 mm overall manufacturing allowance.
 lens=glass_envelope(.1)
-for angle in [30,20,12,8,5,3,1,0]:
+for angle in [30,20,12,8,5,3,1,.9,.5,.2,0]:
     check(f'max_lens_insertion_{angle}',lens.rotate((82.14,0,0),(82.14,1,0),-angle),body)
 for dy in [-.1,.1]:check(f'glass_short_edge_allowance_{dy}',lens.translate((0,dy,0)),body)
 
@@ -321,17 +354,18 @@ for y in SPEC['rows']:
 
 notes={'revision':'current','screen_reference':reference_notes(),
        'screen_case_candidate_count':len(candidates),'total_screen_components':len(components),
-       'candidate_culling':'Only AABBs wholly in guaranteed empty core X +/-82.44,Y[-47.95,49.95],Z(1.9,14.79) excluded.',
+       'candidate_culling':'Only AABBs wholly in guaranteed empty core X [-80.65,82.44],Y[-47.95,49.95],Z(1.9,14.79) excluded.',
        'mechanical_only':'Gravity mount is a project mechanical interface, not an electrical standard.',
        'load':'Opposite slot orientations seat both loads under gravity; no auxiliary lock. Lift along the rear plane to remove.',
        'speaker_pod':'Four frame seats and end clips. Clearance and open grille area are geometric checks, not predictions of cone excursion, clip stress, sound quality or fatigue.',
        'stand':'Flat shoulders, tapered heels. Lateral play at nominal Z. Approach tested at +/-0.09 mm lateral offset with 6, 3 and 1 mm to go. Heel contact is tested before the 0.20 mm end stop. No friction strips, deformation, wear or pull force modelled.',
-       'camera':'10 mm wide top-centre slot open from the screen face to Z=10 mm; rounded rear corners; 11.8 mm rear wall depth retained. The rim either side of the slot stays continuous and covers the camera area. The former rearward ribbon hole is closed. A narrowed arched hood covers the front of the top edge: 14 mm wide, 8 mm high, 2 mm uniform walls (3 mm outer / 1 mm inner top rounds), and a 10 x 6 x 12 mm cavity flush with the 10 mm slot, sized from the real prototype camera photo (~8.5 x 8.5 mm head). Behind the arch the roof slopes smoothly back to the rim to Z=22 mm (~51 deg from horizontal) for support-free printing.',
-       'camera_limitation':'Hood dimensions were narrowed from real prototype photo feedback (~8.5 x 8.5 mm head inside previous 18 x 10 mm hood). Full internal flex routing and optical field of view still require physical confirmation on the updated print.',
+       'camera':CAMERA['camera_reference'],
+       'camera_limitation':'8.5 mm head estimate from the initial prototype. Recheck lens position, field of view and flex routing on the new print.',
+       'side_access':'Bed-level XY-plane flexures: 14.0 mm X torsion-bending bar with zero-prebend 3.85 mm self-centering slider fork (±2.30 mm travel) and 8.0 mm X diving-board dual keys (0.25 mm static gap, 0.75 mm travel stop). Assumed 0.25 mm key stroke and mirrored opposite slide position. Kinematic checks only, no retention force, creep or cyclic test. Assumed R1 plug bodies 16 x 8.8 mm (A) and 12 x 6 mm (C).',
        'wall_mount':'One-piece 10 mm flush wall-mount backplate sharing the reversed lower gravity hooks (X=±62.5, Y=-28, 8 mm downward drop), broad upper support rail, four 90 x 60 mm M4 countersunk/counterbored wall holes, +X (front-left USB side) cable transition guide covering both USB-C ports, and a 24 x 7.8 mm bottom cable pass-through exit. Covers lower mounting slots with >=1 mm margin and clears both 3.2 mm microphone rays.',
        'printing':'Support disabled; geometry-audited continuous growth and short two-ended bridges.',
        'limitations':'Discrete positions, not continuous sweep, strength or fatigue simulation. No anti-lift retention is intended.',
-       'physical_fit':'Maintainer physical prototype confirms glass fit and camera narrowing direction. Narrowed camera hood, ribbed lightened shell, flush wall-mount backplate and other corrected features await another physical check.',
+       'physical_fit':'Maintainer physical prototype confirms glass fit and camera narrowing direction. Blended camera crown, 0.60 mm lip, integral controls, flush wall-mount backplate and other corrected features await another physical check.',
        'fpc_entry':'Independent front-to-recess ribbon allowance prisms check both entrances; installed vendor FPC clearance alone does not establish installability.',
        'hook_clearance':f'Real local joints checked in both normal directions; target total free travel {SPEC["axial_play_target"]:.2f} mm. Whole-module rocking is sampled at five normal positions in both tilt directions. Tight nominal clearance requires physical rechecking.',
        'speaker_plug':'Board-side PH2.0 position from vendor model. Provisional 10 x 6.5 x 5.5 mm mating allowance; PH reference housing XY is 5.8 x 4.5 mm (JST ePH.pdf), not a measurement or identification of the user plug.'}

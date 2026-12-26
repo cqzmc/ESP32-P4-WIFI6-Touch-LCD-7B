@@ -59,7 +59,7 @@ def slicer_version():
 PROCESS={'type':'process','name':'ESP32 current 0.20 support-free audit',
     'inherits':process,'from':'user','instantiation':'true',
     'compatible_printers':[machine],
-    'enable_support':'0','bridge_no_support':'1','layer_height':'0.2','wall_loops':'4',
+    'enable_support':'0','bridge_no_support':'1','wall_generator':'arachne','layer_height':'0.2','wall_loops':'4',
     'sparse_infill_density':'15%','sparse_infill_pattern':'gyroid',
     'support_threshold_angle':'45','support_type':'normal(auto)',
     'brim_type':'no_brim','curr_bed_type':'Textured PEI Plate'}
@@ -74,7 +74,7 @@ filament=flatten_filament(material)
 filament.update(name='ESP32 current '+material+' audit',**{'from':'user'})
 report={'revision':'current','slicer':'Bambu Studio '+slicer_version(),
     'reference_printer':machine,'filament':material,'process':process,
-    'wall_loops':4,'sparse_infill':'15% gyroid',
+    'wall_loops':4,'wall_generator':'arachne','sparse_infill':'15% gyroid',
     'layer_height_mm':.2,'support_enabled':False,'auto_orientation':False,
     'notes':['Reference profile is a verification setup, not a printer-specific G-code deliverable.',
              'Automatic supports can still be suggested for small bridges. Keep supports off.',
@@ -98,6 +98,7 @@ with tempfile.TemporaryDirectory(prefix='esp32_current_slice_') as td:
         expected_type='PETG' if args.p1s_petg else 'PLA'
         for setting in ('enable_support = 0','filament_type = '+expected_type,
                         'printer_model = '+machine.split(' 0.4')[0], 'wall_loops = 4',
+                        'wall_generator = arachne',
                         'sparse_infill_density = 15%', 'sparse_infill_pattern = gyroid',
                         'layer_height = 0.2'):
             assert '; '+setting in gcode,setting

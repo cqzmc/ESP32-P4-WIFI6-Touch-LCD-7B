@@ -131,7 +131,7 @@
     ],
     "speaker_wire_channel_width": 3.8,
     "speaker_wire_channel_depth": 2.5,
-    "physical_status": "Glass fit confirmed by physical prototype; slim speaker, swept stand, camera hood, ribbed shell and wall plate await physical recheck",
+    "physical_status": "Glass fit confirmed by physical prototype; slim speaker, swept stand, camera hood, raised bezel, integral controls and close-fit sockets and wall plate await physical recheck",
     "speaker_plug_pocket_limit_y": 48.45,
     "speaker_plug_wall_land": 1.5,
     "speaker_plug_allowance": [
@@ -142,14 +142,13 @@
     "camera_notch_width": 10.0,
     "camera_notch_depth": 10.0,
     "camera_notch_radius": 0.8,
-    "camera_reference": "Centred 10 mm slot at the screen edge, 10 mm deep, with a narrowed arched hood over the top edge: 14 mm wide, 8 mm high, 2 mm uniform walls (10 x 6 mm inner cavity flush with the 10 mm slot, matching 3 mm outer / 1 mm inner top rounds), and an open front sized to the real prototype camera head (~8.5 x 8.5 mm). The arch spans the front 12 mm of the top edge; behind it the roof slopes smoothly back to the rim to Z=22 mm (~51 deg from horizontal) so the part stays support-free.",
+    "camera_reference": "Tangent double arcs blend a 28 mm shoulder into the top rim. Open 10 x 6 mm cavity with 12 mm depth from glass datum, R1 inside. Rear slope runs out at the Z21 bevel.",
     "cover_top_height": 52.3,
     "camera_cover_height": 8.0,
-    "camera_cover_width": 14.0,
+    "camera_cover_width": 28.0,
     "camera_cover_wall": 2.0,
     "camera_cover_front": "open",
     "camera_cover_depth": 12.0,
-    "camera_cover_top_round": 3.0,
     "wall_mount_width": 152.0,
     "wall_mount_height": 88.0,
     "wall_mount_thickness": 10.0,
@@ -191,7 +190,55 @@
     "pod_long_wall": 1.8,
     "clip_width": 6.2,
     "clip_count": 4,
-    "pod_style": "segmented_racetrack"
+    "pod_style": "segmented_racetrack",
+    "protective_lip": 0.6,
+    "front_edge_radius": 0.45,
+    "rear_bevel": 1.0,
+    "side_ports_yz": {
+      "usb_a": {
+        "y": 0.1,
+        "z": 12.25,
+        "width": 16.4,
+        "height": 9.2,
+        "corner_clip": 0.95
+      },
+      "usb_c_1": {
+        "y": -33.915,
+        "z": 10.47,
+        "width": 12.4,
+        "height": 6.45,
+        "corner_clip": 0.95
+      },
+      "usb_c_2": {
+        "y": -18.65005,
+        "z": 10.47,
+        "width": 12.4,
+        "height": 6.45,
+        "corner_clip": 0.95
+      }
+    },
+    "camera_crown_flat": 8.0,
+    "camera_inner_radius": 1.0,
+    "usb_mouth_chamfer": 0.25,
+    "usb_inner_land_x": 82.55,
+    "key_centres_y": [
+      38.225,
+      29.376
+    ],
+    "key_tip_x": -80.68,
+    "key_stem_thickness": 1.2,
+    "key_slot": 0.65,
+    "slider_centre_y": 34.418,
+    "slider_fork_width": 3.85,
+    "key_flexure_length": 8.0,
+    "key_flexure_thickness_z": 1.0,
+    "slider_bar_length": 14.0,
+    "slider_bar_section": [
+      1.2,
+      1.2
+    ],
+    "slider_tower_width": 3.6,
+    "slider_static_prebend_mm": 0.0
   },
   "parts": {
     "shell": {
@@ -199,11 +246,11 @@
       "watertight": true,
       "solids": 1,
       "bbox_mm": [
-        171.0,
+        172.25,
         113.17,
-        22.0
+        22.6
       ],
-      "volume_cm3": 62.325,
+      "volume_cm3": 63.519,
       "z_min": 0.0
     },
     "speaker": {
@@ -254,21 +301,22 @@
     "Speaker slides down. Screen moves down onto the reversed desk stand or flush wall-mount backplate.",
     "Four one-piece printable parts: shell, speaker pod, desk stand, and flush wall-mount backplate (desk stand and wall mount share the lower gravity row).",
     "Complete lower mounting apertures are covered by integral pads on both stand and wall mount.",
-    "Physical prototype confirms glass fit; the narrowed camera hood, ribbed lightened shell, flush wall-mount backplate and other corrected features require a physical recheck."
+    "Physical prototype confirms glass fit; the blended camera crown, ribbed lightened shell, flush wall-mount backplate and other corrected features require a physical recheck."
   ],
   "model_source_sha256": {
-    "cad/build_design.py": "0e7975646fa4f8fa2fa37dbdad896c4ff7c964908a2929c22b072ac992406301",
+    "cad/build_design.py": "33583ac4e81e137f946aa8bace6f83b02ff6d5be886c3cdcf6e3ae28d024f374",
     "cad/interface.py": "ae50706ee94b9e46cf1f3a3a67edecbdf6d0d83d99aa7c6b70bd9366bcd2d184",
-    "cad/parameters.json": "f4d91be9f911489f14af422110e17d13d45562396f65b80e2e5b59df7c8b75c6",
+    "cad/parameters.json": "4b3937f70c1d7b388b292db9d0500687c47d9bde39332bbaa3934d27f82f7356",
     "cad/primitives.py": "d62573624e6a37a3c90abce3d47e9c9f9887cc750b8377e01e408c0d8a653f23",
-    "cad/screen_geometry.py": "2398005a6425eda77470c13dca314a9f4ae2fe67b025bee9aeb041aa361e9013",
+    "cad/screen_geometry.py": "b56c5602549d49bfb776b6db750f0b7c6027ba3aecd54deccfd8a5ae801c9553",
+    "cad/side_controls.py": "c98c42770bae0ce6aeb296899917768da1d373860806c35eefce955aa229b140",
     "cad/speaker.py": "1b17b6fb662ce9fec045cc77508ed2133fff47aac70a6c8469186995ee378dbc",
     "cad/stand.py": "10c2a858be990347265b369b7dc6d8f188b6744d7f30c7bc5dc7b765b1cbf404",
     "cad/wall_mount.py": "c1658b065d3a0c0e19f3c34a78a87cdfbd9a52c6f366a70674645ea302be900a",
     "cad/wire_route.py": "ed2fd86c470e4966307f7a37fcda6b1ecba843840982820bb38b80915d7da800"
   },
   "stl_sha256": {
-    "output/current/STL/shell.stl": "ce76624d8210da9e941f446ef765bf375f36553e59e4e7a7874491d5adab9eb3",
+    "output/current/STL/shell.stl": "3161b5bab5fbf1fbb3d69caee185f2e6864ad28e472c9d1d3ed5f8a52efb4053",
     "output/current/STL/speaker.stl": "6ca35222e38eb09e8c9d4c7315b50dfbb4e09266ccfd9ee7e390487a99509a43",
     "output/current/STL/stand.stl": "d3af93486b507af6102fce9a25697770ef2231bb8407876976d3ee2609ece80a",
     "output/current/STL/wall_mount.stl": "513537fbeab5e4c010253ba22eb76f73c34e9c60b22c07f9363d336114556354"

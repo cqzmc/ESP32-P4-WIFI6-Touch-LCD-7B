@@ -56,6 +56,146 @@
     }
   },
   "features": {
+    "keys": {
+      "file": "shell.stl",
+      "layer_height_mm": 0.2,
+      "self_support_allowance_mm": 0.28,
+      "layers_checked": 113,
+      "bridge_limit_mm": 8.0,
+      "maximum_gap_from_previous_mm": 1.75,
+      "maximum_two_end_bridge_mm": 6.5,
+      "bridge_regions": [
+        {
+          "height": 13.5,
+          "gap_from_previous_mm": 1.45,
+          "point_xy": [
+            -82.85,
+            -35.195
+          ],
+          "two_end_span_mm": 6.5,
+          "area_mm2": 5.706
+        },
+        {
+          "height": 13.5,
+          "gap_from_previous_mm": 1.45,
+          "point_xy": [
+            -82.85,
+            -26.846
+          ],
+          "two_end_span_mm": 6.5,
+          "area_mm2": 5.706
+        },
+        {
+          "height": 15.3,
+          "gap_from_previous_mm": 1.75,
+          "point_xy": [
+            -85.3,
+            -34.995
+          ],
+          "two_end_span_mm": 6.1,
+          "area_mm2": 9.919
+        },
+        {
+          "height": 15.3,
+          "gap_from_previous_mm": 1.75,
+          "point_xy": [
+            -85.3,
+            -26.146
+          ],
+          "two_end_span_mm": 6.1,
+          "area_mm2": 9.918
+        }
+      ],
+      "unsupported_regions": [],
+      "new_islands": [],
+      "pass": true,
+      "region_print_xy_mm": [
+        -90,
+        -38.0,
+        -75,
+        -20
+      ]
+    },
+    "slider": {
+      "file": "shell.stl",
+      "layer_height_mm": 0.2,
+      "self_support_allowance_mm": 0.28,
+      "layers_checked": 113,
+      "bridge_limit_mm": 11.5,
+      "maximum_gap_from_previous_mm": 5.48,
+      "maximum_two_end_bridge_mm": 11.0,
+      "bridge_regions": [
+        {
+          "height": 15.3,
+          "gap_from_previous_mm": 5.48,
+          "point_xy": [
+            83.7,
+            -30.138
+          ],
+          "two_end_span_mm": 11.0,
+          "area_mm2": 21.68
+        }
+      ],
+      "unsupported_regions": [],
+      "new_islands": [],
+      "pass": true,
+      "region_print_xy_mm": [
+        69,
+        -38.0,
+        90,
+        -20
+      ]
+    },
+    "usb": {
+      "file": "shell.stl",
+      "layer_height_mm": 0.2,
+      "self_support_allowance_mm": 0.28,
+      "layers_checked": 113,
+      "bridge_limit_mm": 16.6,
+      "maximum_gap_from_previous_mm": 7.164,
+      "maximum_two_end_bridge_mm": 14.2,
+      "bridge_regions": [
+        {
+          "height": 14.5,
+          "gap_from_previous_mm": 7.164,
+          "point_xy": [
+            85.25,
+            4.536
+          ],
+          "two_end_span_mm": 14.2,
+          "area_mm2": 40.018
+        },
+        {
+          "height": 14.9,
+          "gap_from_previous_mm": 5.171,
+          "point_xy": [
+            85.25,
+            23.284
+          ],
+          "two_end_span_mm": 10.21,
+          "area_mm2": 28.596
+        },
+        {
+          "height": 14.9,
+          "gap_from_previous_mm": 5.171,
+          "point_xy": [
+            85.25,
+            38.549
+          ],
+          "two_end_span_mm": 10.21,
+          "area_mm2": 28.596
+        }
+      ],
+      "unsupported_regions": [],
+      "new_islands": [],
+      "pass": true,
+      "region_print_xy_mm": [
+        82.45,
+        -8,
+        90,
+        49
+      ]
+    },
     "camera_notch": {
       "file": "shell.stl",
       "region_print_xy_mm": [
@@ -65,7 +205,7 @@
         -44.585
       ],
       "layer_height_mm": 0.2,
-      "layers_checked": 110,
+      "layers_checked": 113,
       "self_support_allowance_mm": 0.28,
       "bridging_allowed": false,
       "maximum_unsupported_area_mm2": 0.0,
@@ -77,18 +217,19 @@
   "method": "0.20 mm horizontal sections; previous-layer footprint; two-ended bridge tests with 0.20 mm bead overlap at anchors; separate from slicer support switch.",
   "limitation": "Geometric audit, not physical filament-flow or strength validation.",
   "model_source_sha256": {
-    "cad/build_design.py": "0e7975646fa4f8fa2fa37dbdad896c4ff7c964908a2929c22b072ac992406301",
+    "cad/build_design.py": "33583ac4e81e137f946aa8bace6f83b02ff6d5be886c3cdcf6e3ae28d024f374",
     "cad/interface.py": "ae50706ee94b9e46cf1f3a3a67edecbdf6d0d83d99aa7c6b70bd9366bcd2d184",
-    "cad/parameters.json": "f4d91be9f911489f14af422110e17d13d45562396f65b80e2e5b59df7c8b75c6",
+    "cad/parameters.json": "4b3937f70c1d7b388b292db9d0500687c47d9bde39332bbaa3934d27f82f7356",
     "cad/primitives.py": "d62573624e6a37a3c90abce3d47e9c9f9887cc750b8377e01e408c0d8a653f23",
-    "cad/screen_geometry.py": "2398005a6425eda77470c13dca314a9f4ae2fe67b025bee9aeb041aa361e9013",
+    "cad/screen_geometry.py": "b56c5602549d49bfb776b6db750f0b7c6027ba3aecd54deccfd8a5ae801c9553",
+    "cad/side_controls.py": "c98c42770bae0ce6aeb296899917768da1d373860806c35eefce955aa229b140",
     "cad/speaker.py": "1b17b6fb662ce9fec045cc77508ed2133fff47aac70a6c8469186995ee378dbc",
     "cad/stand.py": "10c2a858be990347265b369b7dc6d8f188b6744d7f30c7bc5dc7b765b1cbf404",
     "cad/wall_mount.py": "c1658b065d3a0c0e19f3c34a78a87cdfbd9a52c6f366a70674645ea302be900a",
     "cad/wire_route.py": "ed2fd86c470e4966307f7a37fcda6b1ecba843840982820bb38b80915d7da800"
   },
   "stl_sha256": {
-    "output/current/STL/shell.stl": "ce76624d8210da9e941f446ef765bf375f36553e59e4e7a7874491d5adab9eb3",
+    "output/current/STL/shell.stl": "3161b5bab5fbf1fbb3d69caee185f2e6864ad28e472c9d1d3ed5f8a52efb4053",
     "output/current/STL/speaker.stl": "6ca35222e38eb09e8c9d4c7315b50dfbb4e09266ccfd9ee7e390487a99509a43",
     "output/current/STL/stand.stl": "d3af93486b507af6102fce9a25697770ef2231bb8407876976d3ee2609ece80a",
     "output/current/STL/wall_mount.stl": "513537fbeab5e4c010253ba22eb76f73c34e9c60b22c07f9363d336114556354"

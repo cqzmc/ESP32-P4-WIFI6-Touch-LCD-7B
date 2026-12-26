@@ -18,17 +18,17 @@ Ready-to-print **Bambu Lab X2D `.3mf`** · Universal **STL / STEP** · Parametri
   <img src="output/current/previews/hero.png" alt="ESP32-P4-WIFI6-Touch-LCD-7B Enclosure Showcase" width="100%">
 </p>
 
-<p align="center"><sub>Rendered from actual CAD solids with a studio backdrop &amp; simulated dashboard UI.</sub></p>
+<p align="center"><sub>Earlier studio concept with simulated UI. See the <a href="output/current/previews/shell.png">current bezel and port geometry</a>.</sub></p>
 
 ---
 
 ## Highlights
 
-- **4-Part Support-Free Print** — 一体齐平主壳、弧形格栅喇叭盒（适配 45100 喇叭）、20° 双翼桌面底座、贴墙薄型壁挂底板，均针对 0 支撑直打设计；屏幕沿用原装 4×M2.5×8 mm 螺丝直锁，无需预埋螺母。
-- **Bambu Lab X2D Out-of-the-Box** — 提供已排盘切片的 `.3mf` 工程（0.20 mm 层高 / 4 墙 / 15% Gyroid / 0 支撑），Bambu Studio 双击即打，亦兼容后续 Bambu Handy 发布。
+- **4-Part Support-Free Print** — 一体微凸护边主壳、弧形格栅喇叭盒（适配 45100 喇叭）、20° 双翼桌面底座、贴墙薄型壁挂底板，均针对 0 支撑直打设计；屏幕沿用原装 4×M2.5×8 mm 螺丝直锁，无需预埋螺母。
+- **Bambu Lab X2D Out-of-the-Box** — 提供已排盘切片的 `.3mf` 工程（0.20 mm 层高 / 4 墙 Arachne / 15% Gyroid / 0 支撑），Bambu Studio 双击即打，亦兼容后续 Bambu Handy 发布。
 - **Gravity-Lock Modular System** — 背部 125 mm 间距、8 mm 行程重力挂槽（名义前后总余量 0.06 mm），桌面底座与壁挂底板可秒换；附 `expansion_adapter.step` 方便自制扩展挂件。
-- **Ribbed Lightweight Shell** — 非功能区背板减薄至 1.2 mm + 6.2 mm 通高 T 型内部加强筋，双 FPC 直通屏幕面开放入口，顶置收窄圆弧摄像头外罩（10×6×12 mm 内腔，适配官方 OV5647）。
-- **CI-Verified CAD** — 124 项含原厂板卡及完整排线的装配干涉检查、0.20 mm 逐层承托审计与 GitHub Actions 跨平台重建比对。
+- **Ribbed Lightweight Shell** — 非功能区背板减薄至 1.2 mm + 6.2 mm 通高 T 型内部加强筋，双 FPC 直通屏幕面开放入口，顶部双弧肩线与边框相切，保留 10 × 6 × 12 mm 摄像头内腔。
+- **CAD Checks** — 140 项含原厂板卡及完整排线的装配干涉检查、0.20 mm 逐层承托审计与 GitHub Actions 跨平台重建比对。
 
 ---
 
@@ -40,16 +40,16 @@ Ready-to-print **Bambu Lab X2D `.3mf`** · Universal **STL / STEP** · Parametri
 
 | File | Filament | Plates & Parts | Est. Filament | Est. Time |
 |---|---|---|---:|---:|
-| [`ESP32-P4-7B_X2D_PLA_all_4parts.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_all_4parts.3mf) | Bambu PLA Basic | P1: Shell + Speaker + Stand<br>P2: Wall Mount | 137.6 g<br>51.8 g | 3h 43m<br>1h 18m |
-| [`ESP32-P4-7B_X2D_PLA_desk_kit.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_desk_kit.3mf) | Bambu PLA Basic | P1: Shell + Speaker + Stand | 137.6 g | 3h 43m |
-| [`ESP32-P4-7B_X2D_PLA_wall_kit.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_wall_kit.3mf) | Bambu PLA Basic | P1: Shell + Wall Mount | 120.6 g | 2h 52m |
-| [`ESP32-P4-7B_X2D_PETG_all_4parts.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PETG_all_4parts.3mf) | Generic PETG | P1: Shell + Speaker + Stand<br>P2: Wall Mount | 134.4 g<br>50.6 g | 4h 29m<br>1h 32m |
+| [`ESP32-P4-7B_X2D_PLA_all_4parts.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_all_4parts.3mf) | Bambu PLA Basic | P1: Shell + Speaker + Stand<br>P2: Wall Mount | 138.92 g<br>51.35 g | 3h 54m<br>1h 19m |
+| [`ESP32-P4-7B_X2D_PLA_desk_kit.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_desk_kit.3mf) | Bambu PLA Basic | P1: Shell + Speaker + Stand | 138.92 g | 3h 54m |
+| [`ESP32-P4-7B_X2D_PLA_wall_kit.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_wall_kit.3mf) | Bambu PLA Basic | P1: Shell + Wall Mount | 121.94 g | 3h 07m |
+| [`ESP32-P4-7B_X2D_PETG_all_4parts.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PETG_all_4parts.3mf) | Generic PETG | P1: Shell + Speaker + Stand<br>P2: Wall Mount | 135.74 g<br>50.17 g | 4h 40m<br>1h 33m |
 
 ### Universal Source Files
 
 | Part | Bounding Box (mm) | Print Orientation (No Support) | STL | STEP |
 |---|---|---|:-:|:-:|
-| **Shell** 主壳 | 171 × 113.17 × 22 | Rear flat on bed | [`shell.stl`](output/current/STL/shell.stl) | [`shell.step`](output/current/STEP/shell.step) |
+| **Shell** 主壳 | 172.25 × 113.17 × 22.6 | Rear flat on bed | [`shell.stl`](output/current/STL/shell.stl) | [`shell.step`](output/current/STEP/shell.step) |
 | **Speaker Pod** 喇叭盒 | 138.8 × 49.6 × 33.45 | Grille flat on bed | [`speaker.stl`](output/current/STL/speaker.stl) | [`speaker.step`](output/current/STEP/speaker.step) |
 | **Desk Stand** 双翼底座 | 146 × 104 × 52.3 | Plinth flat on bed | [`stand.stl`](output/current/STL/stand.stl) | [`stand.step`](output/current/STEP/stand.step) |
 | **Wall Mount** 壁挂底板 | 152 × 88 × 15.68 | Wall face on bed, hooks up | [`wall_mount.stl`](output/current/STL/wall_mount.stl) | [`wall_mount.step`](output/current/STEP/wall_mount.step) |
@@ -62,13 +62,21 @@ Ready-to-print **Bambu Lab X2D `.3mf`** · Universal **STL / STEP** · Parametri
 
 详细物料清单、拓竹 X2D 打印步骤、四步图文装机流程与微调排错见 **[安装步骤手册 (`docs/INSTALL_GUIDE.md`)](docs/INSTALL_GUIDE.md)**。
 
-1. **切片打印**：0.4 mm 喷嘴 / 0.20 mm 层高 / 4 圈墙 / 15% Gyroid / **关闭支撑** / 保持 100% 原比例与默认朝向（勿缩放或自动摆正）。
-2. **先接线再装屏**：装入 45100 喇叭并穿线接好主板、压入内侧走线槽 → USB/开关侧斜放入屏、理顺双 FPC 与摄像头 → 背面拧紧原装 4 颗 M2.5×8 mm 螺丝。
+1. **切片打印**：0.4 mm 喷嘴 / 0.20 mm 层高 / 4 圈墙（Arachne）/ 15% Gyroid / **关闭支撑** / 保持 100% 原比例与默认朝向（勿缩放或自动摆正）。
+2. **先接线再装屏**：装入 45100 喇叭并穿线接好主板、压入内侧走线槽 → 从 USB/开关侧斜放入屏（左侧 3.85 mm 居中叉口零预弯直入）、理顺双 FPC 与摄像头 → 背面拧紧原装 4 颗 M2.5×8 mm 螺丝。
 3. **重力挂接**：上排下滑 8 mm 挂喇叭盒；下排主机下放 8 mm 落座桌面底座或贴墙壁挂底板（壁挂使用 4×M4 螺丝固定，90° Type-C 线经右侧导槽从底部 24×7.8 mm 出线口穿出）。
 
 ---
 
 ## CAD Engineering Views
+
+![当前外框与左右开孔](output/current/previews/shell.png)
+
+正视屏幕时，右侧两块一体按片各自经 8 mm 床面 XY 弹板回弹，左侧带防滑纹拨片经 14 mm 床面扭弯梁与 3.85 mm 零预弯居中叉口带动板载开关。三处操作件随壳一体免支撑打印，弯曲应力落在连续 XY 层内纤维而非 Z 向层间，且自由入屏无需顶住拨片。护边高出玻璃 0.60 mm，屏幕承台与螺柱位置不变。图中镜头为示意。
+
+![一体侧键、拨片与 USB 配合](output/current/previews/side_controls.png)
+
+外壳主体宽 171 mm，含两侧凸起的总宽为 172.25 mm。确认插头包胶尺寸，尤其是 USB-A。首次打样请复核开关两档切换回中、按键回弹和线缆插入深度。详见[安装手册](docs/INSTALL_GUIDE.md)。
 
 <table>
   <tr>
@@ -77,7 +85,7 @@ Ready-to-print **Bambu Lab X2D `.3mf`** · Universal **STL / STEP** · Parametri
   </tr>
   <tr>
     <td width="50%"><img src="output/current/previews/fit_details.png" alt="Fit and routing details"><br><sub>Step glass fit, open FPC entry, 0.06 mm hook clearance & wire channel</sub></td>
-    <td width="50%"><img src="output/current/previews/camera_clearance.png" alt="Camera hood clearance"><br><sub>Narrowed OV5647 camera hood (14×8 mm outer / 10×6×12 mm cavity)</sub></td>
+    <td width="50%"><img src="output/current/previews/camera_clearance.png" alt="Camera hood clearance"><br><sub>Camera crown (28 mm shoulder span / 10×6×12 mm cavity)</sub></td>
   </tr>
 </table>
 
@@ -136,11 +144,11 @@ python cad/export_3mf.py          # Optional: re-slice X2D .3mf (requires Bambu 
 | Check | Result | Notes |
 |---|---|---|
 | Solid & Mesh | 4/4 valid single solids, watertight | `output/current/verification/print_validation.json` |
-| Assembly Fit | 124/124 pass | Includes full vendor FPCs, 6 joints, rocking ≤ 0.30°, wall mount |
-| Layer Audit | 3 modules + camera hood pass | 0 bridges, 0 overhangs, 0 islands at 0.20 mm |
-| X2D Slicing | 4 parts + 4 `.3mf` kits pass | Bambu Studio 02.09.02.65, 0 support toolpath, 0 warnings |
+| Assembly Fit | 140/140 pass | Includes vendor FPCs, glass insertion, side access, 6 joints and wall mount |
+| Layer Audit | 3 modules + camera, controls and ports pass | 0.20 mm sections, two-ended bridges allowed at ports and buttons |
+| X2D Slicing | 4 parts + 4 `.3mf` kits pass | Bambu Studio 02.09.02.65 (Arachne), 0 support toolpath, 0 warnings |
 
-*Prototype status: glass fit confirmed physically; narrowed camera hood, ribbed shell, swept stand, slim speaker pod and wall mount await physical recheck.*
+*Prototype status: glass fit confirmed physically; printed XY-flexure keys & slider, USB fit, raised lip, camera crown, swept stand, slim speaker pod and wall mount await physical recheck.*
 
 ---
 

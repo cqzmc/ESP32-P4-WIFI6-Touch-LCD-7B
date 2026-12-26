@@ -16,6 +16,47 @@
       "uncovered_mm3": 0.0,
       "pass": true
     },
+    "slider_seated": {
+      "free_overlap_mm3": 0.0,
+      "offset_mm": 0.0,
+      "free_clearance_mm": 0.1501,
+      "seated_intersection_mm3": 0.0,
+      "pass": true
+    },
+    "slider_a_travel": {
+      "stroke_mm": 2.3,
+      "drive_overlap_mm3": 0.06135,
+      "obstruction_mm3": 0.0,
+      "pass": true
+    },
+    "slider_b_travel": {
+      "stroke_mm": 2.3,
+      "drive_overlap_mm3": 0.06135,
+      "obstruction_mm3": 0.0,
+      "pass": true
+    },
+    "slider_angled_entry": {
+      "peak_mm3": 0.0,
+      "pass": true
+    },
+    "key1_press": {
+      "gap_mm": 0.2531,
+      "assumed_key_stroke_mm": 0.25,
+      "drive_mm3": 0.128366,
+      "blocked_mm3": 0.0,
+      "stop_overlap_mm3": 2.996983,
+      "insertion_mm3": 0.0,
+      "pass": true
+    },
+    "key2_press": {
+      "gap_mm": 0.2531,
+      "assumed_key_stroke_mm": 0.25,
+      "drive_mm3": 0.128366,
+      "blocked_mm3": 0.0,
+      "stop_overlap_mm3": 2.996983,
+      "insertion_mm3": 0.0,
+      "pass": true
+    },
     "installed_screen_vs_case": {
       "intersection_mm3": 4.65e-05,
       "pass": true
@@ -252,7 +293,7 @@
       "pass": true
     },
     "pedestal_gravity_seat_blocks_0p3mm": {
-      "blocking_mm3": 41.192746,
+      "blocking_mm3": 39.8640736,
       "pass": true
     },
     "pedestal_wide_heads_prevent_normal_pullout": {
@@ -312,8 +353,8 @@
         "1": [
           0.002,
           0.0371,
-          0.0703,
-          0.1055,
+          0.0742,
+          0.1094,
           0.0156
         ]
       },
@@ -580,10 +621,42 @@
       "slot_depth_mm": 10.0,
       "rear_web_depth_mm": 11.8,
       "cover_height_mm": 8.0,
-      "cover_width_mm": 14.0,
+      "cover_width_mm": 28.0,
       "cover_depth_mm": 12.0,
       "cover_wall_mm": 2.0,
-      "cover_top_round_mm": 3.0,
+      "crown_flat_mm": 8.0,
+      "core_width_mm": 14.0,
+      "cavity_top_round_mm": 1.0,
+      "pass": true
+    },
+    "camera_head_entry": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "bezel_above_glass": {
+      "rise_mm": 0.6,
+      "missing_mm3": 0.0,
+      "pass": true
+    },
+    "usb_c1_plug_access": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "usb_c2_plug_access": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "usb_a_plug_access": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "usb_c_divider": {
+      "missing_mm3": 0.0,
+      "pass": true
+    },
+    "usb_a_c_land": {
+      "land_width_mm": 3.8,
+      "missing_mm3": 0.0,
       "pass": true
     },
     "max_lens_insertion_30": {
@@ -611,6 +684,18 @@
       "pass": true
     },
     "max_lens_insertion_1": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "max_lens_insertion_0.9": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "max_lens_insertion_0.5": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "max_lens_insertion_0.2": {
       "intersection_mm3": 0.0,
       "pass": true
     },
@@ -665,42 +750,44 @@
       ],
       "glass_centre_y_mm": 0.5
     },
-    "screen_case_candidate_count": 13,
+    "screen_case_candidate_count": 14,
     "total_screen_components": 1339,
-    "candidate_culling": "Only AABBs wholly in guaranteed empty core X +/-82.44,Y[-47.95,49.95],Z(1.9,14.79) excluded.",
+    "candidate_culling": "Only AABBs wholly in guaranteed empty core X [-80.65,82.44],Y[-47.95,49.95],Z(1.9,14.79) excluded.",
     "mechanical_only": "Gravity mount is a project mechanical interface, not an electrical standard.",
     "load": "Opposite slot orientations seat both loads under gravity; no auxiliary lock. Lift along the rear plane to remove.",
     "speaker_pod": "Four frame seats and end clips. Clearance and open grille area are geometric checks, not predictions of cone excursion, clip stress, sound quality or fatigue.",
     "stand": "Flat shoulders, tapered heels. Lateral play at nominal Z. Approach tested at +/-0.09 mm lateral offset with 6, 3 and 1 mm to go. Heel contact is tested before the 0.20 mm end stop. No friction strips, deformation, wear or pull force modelled.",
-    "camera": "10 mm wide top-centre slot open from the screen face to Z=10 mm; rounded rear corners; 11.8 mm rear wall depth retained. The rim either side of the slot stays continuous and covers the camera area. The former rearward ribbon hole is closed. A narrowed arched hood covers the front of the top edge: 14 mm wide, 8 mm high, 2 mm uniform walls (3 mm outer / 1 mm inner top rounds), and a 10 x 6 x 12 mm cavity flush with the 10 mm slot, sized from the real prototype camera photo (~8.5 x 8.5 mm head). Behind the arch the roof slopes smoothly back to the rim to Z=22 mm (~51 deg from horizontal) for support-free printing.",
-    "camera_limitation": "Hood dimensions were narrowed from real prototype photo feedback (~8.5 x 8.5 mm head inside previous 18 x 10 mm hood). Full internal flex routing and optical field of view still require physical confirmation on the updated print.",
+    "camera": "Tangent double arcs blend a 28 mm shoulder into the top rim. Open 10 x 6 mm cavity with 12 mm depth from glass datum, R1 inside. Rear slope runs out at the Z21 bevel.",
+    "camera_limitation": "8.5 mm head estimate from the initial prototype. Recheck lens position, field of view and flex routing on the new print.",
+    "side_access": "Bed-level XY-plane flexures: 14.0 mm X torsion-bending bar with zero-prebend 3.85 mm self-centering slider fork (\u00b12.30 mm travel) and 8.0 mm X diving-board dual keys (0.25 mm static gap, 0.75 mm travel stop). Assumed 0.25 mm key stroke and mirrored opposite slide position. Kinematic checks only, no retention force, creep or cyclic test. Assumed R1 plug bodies 16 x 8.8 mm (A) and 12 x 6 mm (C).",
     "wall_mount": "One-piece 10 mm flush wall-mount backplate sharing the reversed lower gravity hooks (X=\u00b162.5, Y=-28, 8 mm downward drop), broad upper support rail, four 90 x 60 mm M4 countersunk/counterbored wall holes, +X (front-left USB side) cable transition guide covering both USB-C ports, and a 24 x 7.8 mm bottom cable pass-through exit. Covers lower mounting slots with >=1 mm margin and clears both 3.2 mm microphone rays.",
     "printing": "Support disabled; geometry-audited continuous growth and short two-ended bridges.",
     "limitations": "Discrete positions, not continuous sweep, strength or fatigue simulation. No anti-lift retention is intended.",
-    "physical_fit": "Maintainer physical prototype confirms glass fit and camera narrowing direction. Narrowed camera hood, ribbed lightened shell, flush wall-mount backplate and other corrected features await another physical check.",
+    "physical_fit": "Maintainer physical prototype confirms glass fit and camera narrowing direction. Blended camera crown, 0.60 mm lip, integral controls, flush wall-mount backplate and other corrected features await another physical check.",
     "fpc_entry": "Independent front-to-recess ribbon allowance prisms check both entrances; installed vendor FPC clearance alone does not establish installability.",
     "hook_clearance": "Real local joints checked in both normal directions; target total free travel 0.06 mm. Whole-module rocking is sampled at five normal positions in both tilt directions. Tight nominal clearance requires physical rechecking.",
     "speaker_plug": "Board-side PH2.0 position from vendor model. Provisional 10 x 6.5 x 5.5 mm mating allowance; PH reference housing XY is 5.8 x 4.5 mm (JST ePH.pdf), not a measurement or identification of the user plug."
   },
   "model_source_sha256": {
-    "cad/build_design.py": "0e7975646fa4f8fa2fa37dbdad896c4ff7c964908a2929c22b072ac992406301",
+    "cad/build_design.py": "33583ac4e81e137f946aa8bace6f83b02ff6d5be886c3cdcf6e3ae28d024f374",
     "cad/interface.py": "ae50706ee94b9e46cf1f3a3a67edecbdf6d0d83d99aa7c6b70bd9366bcd2d184",
-    "cad/parameters.json": "f4d91be9f911489f14af422110e17d13d45562396f65b80e2e5b59df7c8b75c6",
+    "cad/parameters.json": "4b3937f70c1d7b388b292db9d0500687c47d9bde39332bbaa3934d27f82f7356",
     "cad/primitives.py": "d62573624e6a37a3c90abce3d47e9c9f9887cc750b8377e01e408c0d8a653f23",
-    "cad/screen_geometry.py": "2398005a6425eda77470c13dca314a9f4ae2fe67b025bee9aeb041aa361e9013",
+    "cad/screen_geometry.py": "b56c5602549d49bfb776b6db750f0b7c6027ba3aecd54deccfd8a5ae801c9553",
+    "cad/side_controls.py": "c98c42770bae0ce6aeb296899917768da1d373860806c35eefce955aa229b140",
     "cad/speaker.py": "1b17b6fb662ce9fec045cc77508ed2133fff47aac70a6c8469186995ee378dbc",
     "cad/stand.py": "10c2a858be990347265b369b7dc6d8f188b6744d7f30c7bc5dc7b765b1cbf404",
     "cad/wall_mount.py": "c1658b065d3a0c0e19f3c34a78a87cdfbd9a52c6f366a70674645ea302be900a",
     "cad/wire_route.py": "ed2fd86c470e4966307f7a37fcda6b1ecba843840982820bb38b80915d7da800"
   },
   "stl_sha256": {
-    "output/current/STL/shell.stl": "ce76624d8210da9e941f446ef765bf375f36553e59e4e7a7874491d5adab9eb3",
+    "output/current/STL/shell.stl": "3161b5bab5fbf1fbb3d69caee185f2e6864ad28e472c9d1d3ed5f8a52efb4053",
     "output/current/STL/speaker.stl": "6ca35222e38eb09e8c9d4c7315b50dfbb4e09266ccfd9ee7e390487a99509a43",
     "output/current/STL/stand.stl": "d3af93486b507af6102fce9a25697770ef2231bb8407876976d3ee2609ece80a",
     "output/current/STL/wall_mount.stl": "513537fbeab5e4c010253ba22eb76f73c34e9c60b22c07f9363d336114556354"
   },
   "brep_sha256": {
-    "output/current/verification/shell.brep": "bae993794f0469c0f0914b0c2578cf99015dd4cd2f2f251ff37a33b5a37f6d7d",
+    "output/current/verification/shell.brep": "614a2cbf9465c1c086b52bb7d429266dde79bc22744c1a65ca47ae760ebfce22",
     "output/current/verification/speaker.brep": "74227e9864b6af1b583553bea49b3db091d09ee6bd614f6282273109b5acd8f6",
     "output/current/verification/speaker_clips.brep": "32712eba96f877bb30a71ca208f7f6afed719aae8ce31a157665a8447f8df36a",
     "output/current/verification/stand.brep": "143cb82f21b8deab990e79fb0ffe3a807ee870bb37ed96680a43974a6690beb3",

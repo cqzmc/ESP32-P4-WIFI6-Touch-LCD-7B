@@ -47,7 +47,7 @@ def fin_sections(mesh):
             'limitations':'One fin with full example moment, ideal perimeter only. No material limit, hook stress, root concentration, layer bonding, creep or stability prediction.'}
 
 
-def audit(path,limit):
+def audit(path,limit,region=None):
     m=trimesh.load_mesh(path)
     heights=np.arange(.10,m.bounds[1,2]-.0001,.2)
     sections=m.section_multiplane([0,0,0],[0,0,1],heights)
@@ -55,6 +55,8 @@ def audit(path,limit):
     for h,section in zip(heights,sections):
         if section is None:continue
         current=unary_union(section.polygons_full).buffer(0)
+        if region is not None:
+            current=current.intersection(rectangle(*region)).buffer(0)
         if previous is not None:
             polys=[current] if current.geom_type=='Polygon' else list(current.geoms)
             for p in polys:
@@ -152,6 +154,13 @@ for name in ['speaker','stand','wall_mount']:
     print(name,'pass',r['pass'],'bridges',r['maximum_two_end_bridge_mm'],
           'unsupported',len(r['unsupported_regions']),'islands',len(r['new_islands']),flush=True)
 camera=audit_camera_notch(OUT/'STL/shell.stl')
+for name,bounds,limit in [('keys',(-90,-38.0,-75,-20),8.),
+                          ('slider',(69,-38.0,90,-20),11.5),
+                          ('usb',(82.45,-8,90,49),16.6)]:
+    result=audit(OUT/'STL/shell.stl',limit,bounds)
+    result['region_print_xy_mm']=bounds
+    report['features'][name]=result
+    print(name,result['pass'],result['maximum_two_end_bridge_mm'],flush=True)
 report['features']['camera_notch']=camera
 print('Camera notch layer audit',camera,flush=True)
 report['model_source_sha256']=model_sources()
@@ -159,3 +168,4 @@ report['stl_sha256']=hashes([OUT/'STL'/f'{name}.stl' for name in ['shell',*repor
 (OUT/'verification/support_free_geometry.json').write_text(json.dumps(report,indent=2),encoding='utf-8',newline='\n')
 assert all(r['pass'] for r in report['parts'].values())
 assert camera['pass'],camera
+assert all(r['pass'] for r in report['features'].values())

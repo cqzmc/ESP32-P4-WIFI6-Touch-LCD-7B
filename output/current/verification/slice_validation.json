@@ -5,6 +5,7 @@
   "filament": "Bambu PLA Basic @BBL X2D 0.4 nozzle",
   "process": "0.20mm Standard @BBL X2D",
   "wall_loops": 4,
+  "wall_generator": "arachne",
   "sparse_infill": "15% gyroid",
   "layer_height_mm": 0.2,
   "support_enabled": false,
@@ -16,14 +17,14 @@
   ],
   "parts": {
     "shell": {
-      "input_sha256": "ce76624d8210da9e941f446ef765bf375f36553e59e4e7a7874491d5adab9eb3",
+      "input_sha256": "3161b5bab5fbf1fbb3d69caee185f2e6864ad28e472c9d1d3ed5f8a52efb4053",
       "return_code": 0,
-      "layers": 110,
+      "layers": 113,
       "support_toolpath_seconds": 0,
       "warning": "",
-      "estimated_seconds": 17845,
-      "estimated_filament_g": 66.88,
-      "bridge_toolpath_seconds": 444.6,
+      "estimated_seconds": 19613,
+      "estimated_filament_g": 68.97,
+      "bridge_toolpath_seconds": 427.5,
       "pass": true
     },
     "speaker": {
@@ -32,7 +33,7 @@
       "layers": 167,
       "support_toolpath_seconds": 0,
       "warning": "",
-      "estimated_seconds": 11588,
+      "estimated_seconds": 11584,
       "estimated_filament_g": 32.67,
       "bridge_toolpath_seconds": 70.3,
       "pass": true
@@ -43,7 +44,7 @@
       "layers": 261,
       "support_toolpath_seconds": 0,
       "warning": "",
-      "estimated_seconds": 10315,
+      "estimated_seconds": 10321,
       "estimated_filament_g": 32.19,
       "bridge_toolpath_seconds": 433.4,
       "pass": true

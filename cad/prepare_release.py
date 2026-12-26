@@ -12,9 +12,9 @@ pr=read('print_validation.json');fit=read('fit_validation.json')
 layer=read('support_free_geometry.json');sliced=read('slice_validation.json')
 assert pr['revision']==fit['notes']['revision']==layer['revision']==sliced['revision']=='current'
 assert len(pr['parts'])==4 and all(v['valid_CAD'] and v['watertight'] and v['solids']==1 for v in pr['parts'].values())
-assert len(fit['checks'])==124 and all(v['pass'] for v in fit['checks'].values())
+assert len(fit['checks'])==140 and all(v['pass'] for v in fit['checks'].values())
 assert len(layer['parts'])==3 and all(v['pass'] for v in layer['parts'].values())
-assert layer['features']['camera_notch']['pass']
+assert all(layer['features'][k]['pass'] for k in ('camera_notch','keys','slider','usb'))
 assert len(sliced['parts'])==4 and all(v['pass'] for v in sliced['parts'].values())
 for report in [pr,fit,layer]:
     assert report['model_source_sha256']==model_sources(), 'Geometry source changed; rebuild and recheck'
@@ -38,8 +38,8 @@ for name in ['README.md','LICENSE','.gitignore','.gitattributes',
 for folder,ext in [('STL','*.stl'),('STEP','*.step'),('3MF','*.3mf'),('verification','*.json')]:
     for p in sorted((OUT/folder).glob(ext)):
         if p.name!='release_sha256.json':add(p)
-for name in ['hero','overview','front','rear','exploded','stand','speaker','mounts','print_orientation','fit_details','camera_clearance','wall_mount',
-             'assembly_speaker','assembly_screen','assembly_mounts']:
+for name in ['hero','overview','front','shell','rear','exploded','stand','speaker','mounts','print_orientation','fit_details','camera_clearance','wall_mount',
+             'assembly_speaker','assembly_screen','assembly_mounts','side_controls']:
     add(OUT/'previews'/f'{name}.png')
 for pattern in ['*.py','*.json','requirements.txt']:
     for p in sorted((ROOT/'cad').glob(pattern)):add(p)

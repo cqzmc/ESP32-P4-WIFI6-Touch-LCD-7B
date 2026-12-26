@@ -4,7 +4,7 @@ import math,os
 import cadquery as cq
 from PIL import Image,ImageDraw,ImageFont
 from render_cad import render
-from primitives import box
+from primitives import box,rr
 from stand import to_print,PARAMETERS as STAND
 from speaker import SKIN
 from interface import SPEC
@@ -105,12 +105,12 @@ im.save(DEST/'overview.png')
 
 print('Prototype corrections: actual sections and internal routing',flush=True)
 detail_specs=[]
-screen_crop=box(1.2,12,8,50,-49,-.5)
+screen_crop=box(1.2,12,8,50,-49,-1)
 detail_specs.append(('edge',[(body.intersect(screen_crop),GRAY),
     (component(1337).intersect(screen_crop),(.10,.17,.19)),
     (component(1338).intersect(screen_crop),(.68,.72,.73))],
     dict(camera=(-150,-65,7),focus=(50,-49,2.5),up=(0,0,1),scale=6)))
-fpc_crop=box(55,14,15,.5,-47.5,-.01)
+fpc_crop=box(55,14,15,.5,-47.5,-1)
 fpc_detail=body.intersect(fpc_crop).rotate((0,0,0),(1,0,0),180).translate((0,0,22))
 detail_specs.append(('fpc',[(fpc_detail,GRAY)],
     dict(camera=(65,-50,65),focus=(.5,48.5,17),up=(0,0,1),scale=19)))
@@ -130,7 +130,7 @@ detail_specs.append(('route',[(cq.Compound.makeCompound(other_faces),GRAY),
     dict(camera=(-90,95,-160),focus=(-24,30,20),up=(0,1,0),scale=35)))
 im=Image.new('RGB',(2000,1520),BG);d=ImageDraw.Draw(im)
 d.text((45,24),'实物反馈修正 · 实际 CAD 剖面与内侧结构',font=font(42),fill=INK)
-labels=[('屏幕短边 · 打样确认尺寸合适','玻璃前沿 99.17 mm，后部 98.77 mm；配合尺寸保持。'),
+labels=[('屏幕短边 · 护边高出玻璃 0.60 mm','保留原玻璃座，前沿圆角 R0.45。新护边待试装。'),
         ('LCD 排线入口 · 直通屏幕面','30.6 mm 局部开口；去掉前端挡边及斜顶。'),
         ('底座平肩 · 前后总余量 0.06 mm','贴合间隙 0.03 mm，宽头 8.6 mm，主壳挂槽保持原尺寸。'),
         ('内收插头凹位 + 内侧走线槽','橙色为凹位和槽底；距内壁留 1.5 mm 完整实心边。')]
@@ -145,24 +145,103 @@ d.text((45,1455),'已完成几何与参考切片检查；插头配合和修正�
 im.save(DEST/'fit_details.png')
 
 print('Front-open camera notch',flush=True)
-camera_crop=box(34,32,24,0,55,-1)
+camera_crop=box(42,23,24,0,53,-1)
 camera_shell=body.intersect(camera_crop)
 camera_glass=component(1337).intersect(camera_crop)
 im=Image.new('RGB',(2000,1250),BG);d=ImageDraw.Draw(im)
-d.text((45,25),'顶部摄像头 · 收窄圆弧脊外罩保护，顶盖封闭',font=font(43),fill=INK)
-d.text((45,95),'实测收窄至外宽 14 mm、外高 8 mm、均匀 2 mm 壁厚（外圆角 3 / 内圆角 1 mm）；内腔 10 × 6 mm 与缺口平齐，后方 51° 斜坡免支撑。',font=font(26),fill=MUTED)
+d.text((45,25),'顶部摄像头 · 双弧肩线与边框相切',font=font(43),fill=INK)
+d.text((45,95),'肩部总宽 28 mm，顶部平段 8 mm，抬高 8 mm。外侧圆弧自然接入边框，背坡过渡至后壳倒角。',font=font(26),fill=MUTED)
 specs=[('assembly',[(camera_shell,GRAY),(camera_glass,(.10,.17,.19))],
-        dict(camera=(55,110,-70),focus=(0,55,7),up=(0,1,0),scale=18)),
+        dict(camera=(55,110,-70),focus=(0,55,7),up=(0,1,0),scale=21)),
        ('print',[(camera_shell.rotate((0,0,0),(1,0,0),180).translate((0,0,22)),GRAY)],
-        dict(camera=(65,-110,80),focus=(0,-54,14),up=(0,0,1),scale=18))]
+        dict(camera=(65,-110,80),focus=(0,-54,14),up=(0,0,1),scale=21))]
 for i,(name,its,kwargs) in enumerate(specs):
     path=DEST/f'detail_camera_{name}.png'
     render(its,path,size=(940,760),**kwargs)
     x=25+i*1000;im.paste(Image.open(path),(x,180))
     d.text((x+18,965),['装配方向 · 黑色为实际屏幕局部','打印方向 · 外罩朝前，罩体免支撑'][i],font=font(29),fill=INK)
-d.text((45,1050),'顶边缺口：正中间宽 10 mm，向后延伸 10 mm；外罩外宽 14 mm（原 18 mm）、外高 8 mm（原 10 mm），顶盖封闭。',font=font(29),fill=INK)
-d.text((45,1110),'按真机实拍摄像头约 8.5 × 8.5 mm 头部标定收窄；内腔净宽 10 mm、净高 6 mm、净深 12 mm，仍待新打样实物确认。',font=font(27),fill=MUTED)
+d.text((45,1050),'从玻璃面向后量，顶部槽宽 10 mm、深 10 mm，罩内净空 10 × 6 × 12 mm，内顶角 R1。',font=font(29),fill=INK)
+d.text((45,1110),'已用 8.5 × 8.5 mm 机头包络检查入口。镜头视野、实际定位和排线折弯需装机确认。',font=font(27),fill=MUTED)
 im.save(DEST/'camera_clearance.png')
+
+print('Display bezel and side access',flush=True)
+# Views use the same physical shell and vendor solids as the fit checks.
+metal=(.38,.46,.51)
+trim=(.62,.68,.71)
+ink=(.10,.15,.18)
+accent=(.94,.52,.18)
+keys_crop=box(14,33,26,-82,33,-2)
+key_parts=[(component(i),accent) for i in [735,736]]
+connectors=[(component(i),metal) for i in [707,729,1331]]
+switch=[(component(1203),accent)]
+# Keep the distant inner wall dark so the viewer can distinguish through-holes
+# from the socket faces in the orthographic view.
+from check_controls import installed
+fixed,thumb=installed(body,0.0)
+seated=body
+near=[];far=[]
+for face in seated.Faces():
+    (near if face.BoundingBox().xmax>83 else far).append(face)
+port_shell=[(cq.Compound.makeCompound(near),trim),(cq.Compound.makeCompound(far),ink)]
+# Illustrate the estimated head only in the main view. The crown detail
+# and all exported manufacturing models leave the opening empty.
+head=[(rr(8.5,8.5,.9,1.3,4.,0,54.335),(.09,.11,.13)),
+      (cq.Solid.makeCylinder(3.55,1.2,cq.Vector(0,54.335,.1)),metal),
+      (cq.Solid.makeCylinder(3.15,.35,cq.Vector(0,54.335,-.25)),(.025,.04,.05)),
+      (cq.Solid.makeCylinder(1.65,.05,cq.Vector(0,54.335,-.30)),(.09,.21,.28))]
+tab_crop=box(10,27,25,83,34.,-1)
+camera_crop=box(42,23,24,0,53,-1)
+shell_views=[
+    ('face',[(seated,trim)]+glass+key_parts+connectors+switch+head+[(component(0),ink)],
+     dict(camera=(168,112,-350),focus=(0,3,7),up=(0,1,0),scale=72),(1000,766),(30,30)),
+    ('slider',[(seated.intersect(tab_crop),trim),(component(0).intersect(tab_crop),ink)]+switch,
+     dict(camera=(200,71,-20),focus=(83,34,10),up=(0,0,-1),scale=12.8),(610,330),(1050,30)),
+    ('keys',[(body.intersect(keys_crop),trim),(component(0).intersect(keys_crop),ink)]+key_parts,
+     dict(camera=(-200,53,-21),focus=(-83,33,10),up=(0,0,-1),scale=12.8),(610,330),(1050,461)),
+    ('ports',port_shell+[(component(0),ink)]+connectors+switch+glass,
+     dict(camera=(600,0,10),focus=(83,0,10),up=(0,0,-1),scale=14.1),(1630,389),(30,889))]
+im=Image.new('RGB',(1690,1360),'white')
+d=ImageDraw.Draw(im)
+for name,its,kwargs,size,pos in shell_views:
+    path=DEST/f'detail_shell_{name}.png'
+    render(its,path,size=tuple(2*n for n in size),**kwargs)
+    im.paste(Image.open(path).resize(size,Image.Resampling.LANCZOS),pos)
+for x,y,label in [(48,808,'装屏效果  /  一体侧键与拨片，镜头为尺寸示意'),
+                  (1060,380,'左侧  /  沿长边上下拨动'),
+                  (1060,810,'右侧  /  两个凸起可独立按压'),
+                  (48,1294,'左侧接口  /  USB-A  16.4 × 9.2 mm      ·      两个 USB-C  12.4 × 6.45 mm      ·      单边导角 0.25 mm')]:
+    d.text((x,y),label,font=font(28),fill=INK)
+im.save(DEST/'shell.png')
+
+print('Actuator sections and socket faces',flush=True)
+im=Image.new('RGB',(1620,1170),'white')
+d=ImageDraw.Draw(im)
+d.text((36,22),'侧键与接口   /   装配剖面',font=font(38),fill=INK)
+d.text((36,85),'灰色为一体打印件，橙色为开发板原有开关，深灰为接口。两侧均采用床面 XY 平面柔顺梁，自由装屏零预弯。',font=font(23),fill=MUTED)
+c1=box(13.0,.9,24,-81.0,38.225,-1)
+c2=box(8.,14.,.52,83.5,34.4,9.54)
+c3=box(12,21,23,82,.1,-.8)
+c4=box(12,33,23,82,-26.28,-.8)
+details=[
+    ('key_cut',[(body.intersect(c1),trim),(component(735).intersect(c1),accent),
+                (component(0).intersect(c1),ink)],(-81.0,-95,11),(-81.0,38,11),(1,0,0),6.8,
+     '右键  /  8 mm 床面弹板 + 1.2 mm 按片，静态间隙约 0.25 mm'),
+    ('slider_cut',[(seated.intersect(c2),trim),(component(1203).intersect(c2),accent)],
+     (83.5,34.4,110),(83.5,34.4,9.8),(1,0,0),4.6,
+     '左拨片  /  3.85 mm 居中叉口零预弯，14 mm 床面扭弯梁'),
+    ('usb_a',[(seated.intersect(c3),trim),(component(1331),metal),(component(0).intersect(c3),ink)],
+     (190,.1,12),(83,.1,12),(0,0,-1),6.4,'USB-A  /  内侧面距金属端面 0.55 mm'),
+    ('usb_c',[(seated.intersect(c4),trim),(component(707),metal),(component(729),metal),
+              (component(0).intersect(c4),ink)],(190,-26.28,10.47),(83,-26.28,10.47),(0,0,-1),9.35,
+     'USB-C  /  内侧面距金属端面约 0.87 mm')]
+for i,(name,its,cam,focus,updir,scale,label) in enumerate(details):
+    path=DEST/f'detail_{name}.png'
+    render(its,path,camera=cam,focus=focus,up=updir,scale=scale,size=(1530,832))
+    x=30+(i%2)*795
+    y=143+(i//2)*507
+    im.paste(Image.open(path).resize((765,416),Image.Resampling.LANCZOS),(x,y))
+    d.text((x+10,y+434),label,font=font(24),fill=INK)
+im.save(DEST/'side_controls.png')
 
 print('Wall mount & ribbed shell review',flush=True)
 wm_p_c=wall_to_print(wall_mount)

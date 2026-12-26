@@ -11,6 +11,8 @@ required={'README.md','LICENSE','.gitignore','.gitattributes',
           'docs/INSTALL_GUIDE.md',
           '.github/workflows/cad.yml','.github/workflows/release.yml'}
 required.add('output/current/previews/hero.png')
+required.add('output/current/previews/shell.png')
+required.add('output/current/previews/side_controls.png')
 required.add('output/current/previews/camera_clearance.png')
 required.add('output/current/previews/wall_mount.png')
 required.add('output/current/previews/speaker.png')
@@ -45,10 +47,14 @@ layer=read('support_free_geometry.json');sliced=read('slice_validation.json')
 assert set(build['parts'])==set(parts) and all(
     p['valid_CAD'] and p['watertight'] and p['solids']==1 and abs(p['z_min'])<.001
     for p in build['parts'].values())
-assert len(fit['checks'])==124 and all(p['pass'] for p in fit['checks'].values())
+assert len(fit['checks'])==140 and all(p['pass'] for p in fit['checks'].values())
 for name in ['complete_touch_fpc_and_glass_vs_case','complete_lcd_fpc_and_metal_vs_case',
              'touch_fpc_front_entry_open','lcd_fpc_front_entry_open',
              'camera_front_entry_open','camera_notch_preserves_rear_web',
+             'camera_head_entry','bezel_above_glass','key1_press','key2_press',
+             'slider_seated','slider_angled_entry','slider_a_travel','slider_b_travel','usb_a_plug_access',
+             'usb_c1_plug_access','usb_c2_plug_access','usb_c_divider','usb_a_c_land',
+             'max_lens_insertion_0.2','max_lens_insertion_0.5','max_lens_insertion_0.9',
              'board_speaker_plug_allowance','board_speaker_wire_channel',
              'speaker_joint_-62.5_axial_play','speaker_joint_62.5_axial_play',
              'pedestal_joint_-62.5_axial_play','pedestal_joint_62.5_axial_play',
@@ -71,6 +77,9 @@ assert set(layer['parts'])==set(parts[1:]) and all(p['pass'] for p in layer['par
 camera=layer['features']['camera_notch']
 assert camera['pass'] and not camera['unsupported_regions'] and not camera['new_islands']
 assert not camera['bridging_allowed']
+for feature in ('keys','slider','usb'):
+    audit=layer['features'][feature]
+    assert audit['pass'] and not audit['new_islands'] and not audit['unsupported_regions']
 assert set(sliced['parts'])==set(parts) and not sliced['support_enabled']
 for name,p in sliced['parts'].items():
     assert p['pass'] and p['support_toolpath_seconds']==0 and not p['warning']
@@ -81,4 +90,4 @@ for report in [build,fit,layer]:
         for name,digest in report[field].items():assert manifest[name]==digest, name
 expected=json.loads((ROOT/'cad/vendor_reference.json').read_text())
 assert fit['vendor_sha256']==expected['sha256']
-print(f'RELEASE_VERIFIED: {len(manifest)} files, 4 parts, 4 X2D 3MFs, 124 fit checks, 3 module layer audits, camera notch layer audit, 4 slices')
+print(f'RELEASE_VERIFIED: {len(manifest)} files, 4 parts, 4 X2D 3MFs, 140 fit checks, 3 module layer audits, camera notch layer audit, 4 slices')
