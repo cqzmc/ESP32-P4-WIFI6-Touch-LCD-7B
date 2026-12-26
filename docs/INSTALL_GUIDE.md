@@ -29,12 +29,12 @@
 
 仓库在 [`output/current/3MF/`](../output/current/3MF/) 目录与 [GitHub Releases](https://github.com/cqzmc/ESP32-P4-WIFI6-Touch-LCD-7B/releases/latest) 直接提供已针对 **Bambu Lab X2D（0.4 mm 喷嘴 / 纹理 PEI 板）** 排盘并切片好的 `.3mf` 工程文件：
 
-| `.3mf` 文件 | 耗材配置 | 包含零件与盘数 | 预计耗材 | 预计耗时 |
+| `.3mf` 文件 | 耗材配置 | 包含零件与分盘 | 预计耗材 | 预计耗时 |
 |---|---|---|---:|---:|
-| [ESP32-P4-7B_X2D_PLA_all_4parts.3mf](../output/current/3MF/ESP32-P4-7B_X2D_PLA_all_4parts.3mf) | Bambu PLA Basic | 盘 1：主壳 + 喇叭盒 + 底座<br>盘 2：壁挂底板 | 盘 1：131.69 g<br>盘 2：47.30 g | 盘 1：11 小时 05 分<br>盘 2：3 小时 26 分 |
-| [ESP32-P4-7B_X2D_PLA_desk_kit.3mf](../output/current/3MF/ESP32-P4-7B_X2D_PLA_desk_kit.3mf) | Bambu PLA Basic | 单盘：主壳 + 喇叭盒 + 底座 | 131.69 g | 11 小时 05 分 |
-| [ESP32-P4-7B_X2D_PLA_wall_kit.3mf](../output/current/3MF/ESP32-P4-7B_X2D_PLA_wall_kit.3mf) | Bambu PLA Basic | 单盘：主壳 + 壁挂底板 | 114.15 g | 8 小时 23 分 |
-| [ESP32-P4-7B_X2D_PETG_all_4parts.3mf](../output/current/3MF/ESP32-P4-7B_X2D_PETG_all_4parts.3mf) | Generic PETG | 盘 1：主壳 + 喇叭盒 + 底座<br>盘 2：壁挂底板 | 盘 1：128.67 g<br>盘 2：46.22 g | 盘 1：10 小时 44 分<br>盘 2：3 小时 27 分 |
+| [ESP32-P4-7B_X2D_PLA_all_4parts.3mf](../output/current/3MF/ESP32-P4-7B_X2D_PLA_all_4parts.3mf) | Bambu PLA Basic | 盘 1：主壳 + 喇叭盒 + 底座<br>盘 2：壁挂底板 | 盘 1：137.6 g<br>盘 2：51.8 g | 盘 1：3 小时 43 分<br>盘 2：1 小时 18 分 |
+| [ESP32-P4-7B_X2D_PLA_desk_kit.3mf](../output/current/3MF/ESP32-P4-7B_X2D_PLA_desk_kit.3mf) | Bambu PLA Basic | 单盘：主壳 + 喇叭盒 + 底座 | 137.6 g | 3 小时 43 分 |
+| [ESP32-P4-7B_X2D_PLA_wall_kit.3mf](../output/current/3MF/ESP32-P4-7B_X2D_PLA_wall_kit.3mf) | Bambu PLA Basic | 单盘：主壳 + 壁挂底板 | 120.6 g | 2 小时 52 分 |
+| [ESP32-P4-7B_X2D_PETG_all_4parts.3mf](../output/current/3MF/ESP32-P4-7B_X2D_PETG_all_4parts.3mf) | Generic PETG | 盘 1：主壳 + 喇叭盒 + 底座<br>盘 2：壁挂底板 | 盘 1：134.4 g<br>盘 2：50.6 g | 盘 1：4 小时 29 分<br>盘 2：1 小时 32 分 |
 
 **操作步骤（Bambu Studio）**：
 1. 下载对应 `.3mf` 文件，直接双击用 **Bambu Studio** 打开。

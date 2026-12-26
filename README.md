@@ -40,10 +40,10 @@ Ready-to-print **Bambu Lab X2D `.3mf`** · Universal **STL / STEP** · Parametri
 
 | File | Filament | Plates & Parts | Est. Filament | Est. Time |
 |---|---|---|---:|---:|
-| [`ESP32-P4-7B_X2D_PLA_all_4parts.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_all_4parts.3mf) | Bambu PLA Basic | P1: Shell + Speaker + Stand<br>P2: Wall Mount | 131.7 g<br>47.3 g | 11h 05m<br>3h 26m |
-| [`ESP32-P4-7B_X2D_PLA_desk_kit.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_desk_kit.3mf) | Bambu PLA Basic | P1: Shell + Speaker + Stand | 131.7 g | 11h 05m |
-| [`ESP32-P4-7B_X2D_PLA_wall_kit.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_wall_kit.3mf) | Bambu PLA Basic | P1: Shell + Wall Mount | 114.2 g | 8h 23m |
-| [`ESP32-P4-7B_X2D_PETG_all_4parts.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PETG_all_4parts.3mf) | Generic PETG | P1: Shell + Speaker + Stand<br>P2: Wall Mount | 128.7 g<br>46.2 g | 10h 44m<br>3h 27m |
+| [`ESP32-P4-7B_X2D_PLA_all_4parts.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_all_4parts.3mf) | Bambu PLA Basic | P1: Shell + Speaker + Stand<br>P2: Wall Mount | 137.6 g<br>51.8 g | 3h 43m<br>1h 18m |
+| [`ESP32-P4-7B_X2D_PLA_desk_kit.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_desk_kit.3mf) | Bambu PLA Basic | P1: Shell + Speaker + Stand | 137.6 g | 3h 43m |
+| [`ESP32-P4-7B_X2D_PLA_wall_kit.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_wall_kit.3mf) | Bambu PLA Basic | P1: Shell + Wall Mount | 120.6 g | 2h 52m |
+| [`ESP32-P4-7B_X2D_PETG_all_4parts.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PETG_all_4parts.3mf) | Generic PETG | P1: Shell + Speaker + Stand<br>P2: Wall Mount | 134.4 g<br>50.6 g | 4h 29m<br>1h 32m |
 
 ### Universal Source Files
 

@@ -30,10 +30,8 @@ PROCESS_BASE = '0.20mm Standard @BBL X2D'
 MACHINE_JSON = PROFILES / 'machine' / f'{MACHINE_NAME}.json'
 
 PROCESS_OVERRIDES = {
-    'type': 'process',
-    'name': '0.20mm Standard @BBL X2D (ESP32-P4 4-wall no-support)',
-    'inherits': PROCESS_BASE,
-    'from': 'user',
+    'name': PROCESS_BASE,
+    'from': 'system',
     'instantiation': 'true',
     'compatible_printers': [MACHINE_NAME],
     'enable_support': '0',
@@ -64,11 +62,11 @@ KITS = [
 ]
 
 
-def flatten_filament(name):
-    path = PROFILES / 'filament' / f'{name}.json'
+def flatten_profile(folder, name):
+    path = PROFILES / folder / f'{name}.json'
     item = json.loads(path.read_text(encoding='utf-8'))
     parent = item.pop('inherits', '')
-    base = flatten_filament(parent) if parent else {}
+    base = flatten_profile(folder, parent) if parent else {}
     base.update(item)
     return base
 
@@ -80,13 +78,15 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix='esp32_export_3mf_') as td:
         tmp = Path(td)
+        proc = flatten_profile('process', PROCESS_BASE)
+        proc.update(PROCESS_OVERRIDES)
         proc_path = tmp / 'process.json'
-        proc_path.write_text(json.dumps(PROCESS_OVERRIDES), encoding='utf-8', newline='\n')
+        proc_path.write_text(json.dumps(proc), encoding='utf-8', newline='\n')
 
         for filename, filament_name, expected_type, stls in KITS:
             print(f'Exporting {filename} ({stls})...', flush=True)
-            fila = flatten_filament(filament_name)
-            fila.update(name=f'ESP32-P4 {expected_type} X2D', **{'from': 'user'})
+            fila = flatten_profile('filament', filament_name)
+            fila.update(name=filament_name, **{'from': 'system', 'instantiation': 'true'})
             fila_path = tmp / f'{Path(filename).stem}_filament.json'
             fila_path.write_text(json.dumps(fila), encoding='utf-8', newline='\n')
 
