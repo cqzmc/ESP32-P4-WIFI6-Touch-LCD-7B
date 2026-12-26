@@ -31,15 +31,14 @@ files={}
 def add(p,arc=None):
     assert p.is_file(),str(p)
     files[arc or p.relative_to(ROOT).as_posix()]=p
-for name in ['README.md','LICENSE','AGENTS.md','CONTRIBUTING.md','THIRD_PARTY_NOTICES.md',
-             '.gitignore','.gitattributes','docs/DEVELOPMENT.md','docs/INSTALL_GUIDE.md','docs/MAKERWORLD.md',
+for name in ['README.md','LICENSE','.gitignore','.gitattributes',
+             'docs/INSTALL_GUIDE.md',
              '.github/workflows/cad.yml','.github/workflows/release.yml']:
     add(ROOT/name)
-add(OUT/'README.md')
 for folder,ext in [('STL','*.stl'),('STEP','*.step'),('3MF','*.3mf'),('verification','*.json')]:
     for p in sorted((OUT/folder).glob(ext)):
         if p.name!='release_sha256.json':add(p)
-for name in ['overview','front','rear','exploded','stand','speaker','mounts','print_orientation','fit_details','camera_clearance','wall_mount',
+for name in ['hero','overview','front','rear','exploded','stand','speaker','mounts','print_orientation','fit_details','camera_clearance','wall_mount',
              'assembly_speaker','assembly_screen','assembly_mounts']:
     add(OUT/'previews'/f'{name}.png')
 for pattern in ['*.py','*.json','requirements.txt']:

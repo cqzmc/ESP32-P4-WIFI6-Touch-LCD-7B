@@ -7,10 +7,10 @@ OUT=ROOT/'output/current'
 V=OUT/'verification'
 read=lambda name:json.loads((V/name).read_text(encoding='utf-8'))
 manifest=read('release_sha256.json')
-required={'README.md','LICENSE','AGENTS.md','CONTRIBUTING.md','THIRD_PARTY_NOTICES.md',
-          'docs/DEVELOPMENT.md','docs/INSTALL_GUIDE.md','docs/MAKERWORLD.md',
-          '.github/workflows/cad.yml','.github/workflows/release.yml',
-          'output/current/README.md'}
+required={'README.md','LICENSE','.gitignore','.gitattributes',
+          'docs/INSTALL_GUIDE.md',
+          '.github/workflows/cad.yml','.github/workflows/release.yml'}
+required.add('output/current/previews/hero.png')
 required.add('output/current/previews/camera_clearance.png')
 required.add('output/current/previews/wall_mount.png')
 required.add('output/current/previews/speaker.png')

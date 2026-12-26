@@ -1,8 +1,6 @@
-# 打印与安装步骤手册（Waveshare ESP32-P4-WIFI6-Touch-LCD-7B）
+# 打印与安装步骤手册
 
-本手册面向直接打印和装机的用户，包含 **拓竹 X2D（Bambu Studio / Bambu Handy）一键打印指南**、**通用 3D 打印机切片参数**，以及**从接线到装屏挂架的完整分步图文流程**。
-
-> 本项目所有原创模型、3MF 工程文件、源码与文档均采用 [MIT License](../LICENSE) 完全开源，无任何使用限制，任何人均可自由下载、打印、修改与商用。
+适用于 **Waveshare ESP32-P4-WIFI6-Touch-LCD-7B** 模块化外壳，涵盖拓竹 X2D（Bambu Studio / Bambu Handy）一键打印、通用打印机切片参数及分步图文装机流程。
 
 ---
 

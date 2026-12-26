@@ -16,15 +16,10 @@ __pycache__/
 /ESP32-P4-WIFI6-Touch-LCD-7B*.pdf
 /design/
 
-# Local slicer/scratch outputs remain local.
-/bambu_studio_layout.png
-/result.json
-
 # Archives live in GitHub Releases; keep only the current design in Git.
 /output/*
 !/output/current/
 /output/current/*
-!/output/current/README.md
 !/output/current/3MF/
 /output/current/3MF/*
 !/output/current/3MF/*.3mf
@@ -37,6 +32,7 @@ __pycache__/
 !/output/current/previews/
 !/output/current/verification/
 /output/current/previews/*
+!/output/current/previews/hero.png
 !/output/current/previews/overview.png
 !/output/current/previews/front.png
 !/output/current/previews/rear.png

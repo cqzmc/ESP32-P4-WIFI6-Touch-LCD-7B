@@ -72,7 +72,7 @@ jobs:
           - **通用模型源文件**：`shell`（主壳）、`speaker`（喇叭盒）、`stand`（底座）、`wall_mount`（壁挂底板）各提供 STL 与 STEP；另含 `assembly.step`（装配）、`expansion_adapter.step`（扩展接口模板）。
           - `SHA256SUMS.txt`：以上 14 个发布文件的校验值。
 
-          所有原创文件均按 MIT 协议完全开源，无限制自由使用。打印与图文安装步骤请参阅仓库中的 `docs/INSTALL_GUIDE.md`。
+          MIT License — 打印与图文装机步骤见 `docs/INSTALL_GUIDE.md`。
           NOTES
           assets=(output/current/STL/*.stl output/current/STEP/*.step output/current/3MF/*.3mf output/SHA256SUMS.txt)
           if gh release view -- "$RELEASE_TAG" >/dev/null 2>&1; then
