@@ -1,0 +1,193 @@
+{
+  "width": 171.0,
+  "height": 105.17,
+  "enclosure_y": 0.5,
+  "depth": 22.0,
+  "outer_radius": 5.0,
+  "rear_floor": 3.6,
+  "pocket_width": 165.08,
+  "pocket_height": 99.17,
+  "pocket_y": 0.5,
+  "drawing_glass_width": 164.28,
+  "drawing_glass_height": 99.74,
+  "glass_clearance_x_each": 0.4,
+  "glass_clearance_y_each": 0.2,
+  "glass_step_z": 1.9,
+  "core_width": 164.88,
+  "core_height": 97.9,
+  "core_y": 1.0,
+  "mount_seat_z": 14.8,
+  "bolt_hole": 2.8,
+  "pod_inner": [
+    101.0,
+    46.0,
+    26.37
+  ],
+  "pod_radius": 7.5,
+  "pod_y": 14.0,
+  "pod_gap": 0.030000000000001137,
+  "stand_angle": 20.0,
+  "speaker_nominal": [
+    99.5,
+    44.5,
+    20.8
+  ],
+  "speaker_max": [
+    100.0,
+    45.0,
+    21.1
+  ],
+  "speaker_front_z": 47.0,
+  "clip_thickness": 1.2,
+  "clip_length": 21.0,
+  "microphone_y": -44.9,
+  "microphone_hole_diameter": 3.2,
+  "speaker_wire_port": [
+    0.0,
+    14.0
+  ],
+  "wire_bundle_diameter": 3.0,
+  "wire_end_pocket_width": 5.5,
+  "pod_front_width": 138.8,
+  "pod_rear_width": 110.4,
+  "maximum_module_short_bridge": 4.5,
+  "revision": "current",
+  "foot_width": 146.0,
+  "foot_depth": 104.0,
+  "foot_thickness": 3.8,
+  "stand_hook_y": -28.0,
+  "cover_max_width": 16.4,
+  "stand_style": "one_piece_swept_fins_ring",
+  "assembly_pieces": 1,
+  "interface": {
+    "tile_width": 20.0,
+    "tile_height": 28.0,
+    "plate_depth": 4.4,
+    "column_pitch": 125.0,
+    "columns": [
+      -62.5,
+      62.5
+    ],
+    "rows": [
+      20.0,
+      -28.0
+    ],
+    "row_pitch": 48.0,
+    "travel": 8.0,
+    "orientations": {
+      "speaker": -1,
+      "stand": 1
+    },
+    "entry": [
+      10.0,
+      9.0
+    ],
+    "neck": [
+      4.8,
+      16.7
+    ],
+    "stem": [
+      4.2,
+      8.0
+    ],
+    "case_back_z": 22.0,
+    "case_inner_z": 18.4,
+    "face_z": 22.03,
+    "axial_play_target": 0.06,
+    "head_slope_depth": 2.4,
+    "head_width": 8.0,
+    "head_top_z": 18.748947368421053,
+    "head_tip_z": 16.348947368421054,
+    "effective_capture_depth": 3.66,
+    "stem_end_z": 22.23,
+    "stem_depth": 3.6810526315789467
+  },
+  "speaker_hook_head_width": 8.0,
+  "stand_hook_head_width": 8.6,
+  "glass_front_outline": [
+    164.28,
+    99.17,
+    0.25
+  ],
+  "glass_rear_outline": [
+    163.88,
+    98.77,
+    1.65
+  ],
+  "front_mouth_height": 99.77,
+  "front_lip_pocket_height": 99.57,
+  "screen_reference_basis": "STEP glass profiles; local FPC loops retained",
+  "flex_relief": "Both touch and LCD FPC notches open through the screen face; complete FPC geometry retained",
+  "speaker_plug_pocket": [
+    12,
+    9.5,
+    2.6
+  ],
+  "speaker_plug_xy": [
+    -48.5,
+    44.935
+  ],
+  "speaker_wire_channel_width": 3.8,
+  "speaker_wire_channel_depth": 2.5,
+  "physical_status": "Glass fit confirmed by physical prototype; slim speaker, swept stand, camera hood, ribbed shell and wall plate await physical recheck",
+  "speaker_plug_pocket_limit_y": 48.45,
+  "speaker_plug_wall_land": 1.5,
+  "speaker_plug_allowance": [
+    10.0,
+    6.5,
+    5.5
+  ],
+  "camera_notch_width": 10.0,
+  "camera_notch_depth": 10.0,
+  "camera_notch_radius": 0.8,
+  "camera_reference": "Centred 10 mm slot at the screen edge, 10 mm deep, with a narrowed arched hood over the top edge: 14 mm wide, 8 mm high, 2 mm uniform walls (10 x 6 mm inner cavity flush with the 10 mm slot, matching 3 mm outer / 1 mm inner top rounds), and an open front sized to the real prototype camera head (~8.5 x 8.5 mm). The arch spans the front 12 mm of the top edge; behind it the roof slopes smoothly back to the rim to Z=22 mm (~51 deg from horizontal) so the part stays support-free.",
+  "cover_top_height": 52.3,
+  "camera_cover_height": 8.0,
+  "camera_cover_width": 14.0,
+  "camera_cover_wall": 2.0,
+  "camera_cover_front": "open",
+  "camera_cover_depth": 12.0,
+  "camera_cover_top_round": 3.0,
+  "wall_mount_width": 152.0,
+  "wall_mount_height": 88.0,
+  "wall_mount_thickness": 10.0,
+  "wall_mount_back_floor": 2.2,
+  "wall_mount_channel_depth": 7.8,
+  "wall_mount_hook_y": -28.0,
+  "wall_mount_screw_pattern": [
+    90.0,
+    60.0
+  ],
+  "wall_mount_screw_size": "M4 countersunk or pan-head",
+  "wall_mount_bottom_cable_exit": [
+    24.0,
+    7.8
+  ],
+  "wall_mount_usb_side_guide": "+X (front-left USB side), Y=-42.2..+12.0 mm",
+  "wall_mount_style": "one_piece_flush_wall_plate",
+  "shell_rear_skin_recessed": 1.2,
+  "shell_side_wall_thinned": 2.0,
+  "shell_top_wall_thinned": 2.235,
+  "shell_rib_top_z": 15.8,
+  "shell_rib_width": 1.25,
+  "foot_opening": [
+    104.0,
+    84.0
+  ],
+  "stand_stem_width": 4.5,
+  "stand_wedge_width_at_entry": 4.77,
+  "stand_wedge_slope": 0.15,
+  "grip_recess_depth": 0.2,
+  "foot_rear_offset": 18.0,
+  "pod_height": 49.6,
+  "pod_depth": 27.77,
+  "pod_back_z": 49.8,
+  "pod_grille_thickness": 1.4,
+  "pod_grille_gap": 1.4,
+  "pod_slot_width": 2.4,
+  "pod_slot_count": 27,
+  "pod_long_wall": 1.8,
+  "clip_width": 6.2,
+  "clip_count": 4,
+  "pod_style": "segmented_racetrack"
+}

@@ -1,0 +1,63 @@
+{
+  "revision": "current",
+  "slicer": "Bambu Studio 02.09.02.65",
+  "reference_printer": "Bambu Lab X2D 0.4 nozzle",
+  "filament": "Bambu PLA Basic @BBL X2D 0.4 nozzle",
+  "process": "0.20mm Standard @BBL X2D",
+  "wall_loops": 4,
+  "sparse_infill": "15% gyroid",
+  "layer_height_mm": 0.2,
+  "support_enabled": false,
+  "auto_orientation": false,
+  "notes": [
+    "Reference profile is a verification setup, not a printer-specific G-code deliverable.",
+    "Automatic supports can still be suggested for small bridges. Keep supports off.",
+    "Geometry is checked separately; this slice is not a physical print test."
+  ],
+  "parts": {
+    "shell": {
+      "input_sha256": "ce76624d8210da9e941f446ef765bf375f36553e59e4e7a7874491d5adab9eb3",
+      "return_code": 0,
+      "layers": 110,
+      "support_toolpath_seconds": 0,
+      "warning": "",
+      "estimated_seconds": 17845,
+      "estimated_filament_g": 66.88,
+      "bridge_toolpath_seconds": 444.6,
+      "pass": true
+    },
+    "speaker": {
+      "input_sha256": "6ca35222e38eb09e8c9d4c7315b50dfbb4e09266ccfd9ee7e390487a99509a43",
+      "return_code": 0,
+      "layers": 167,
+      "support_toolpath_seconds": 0,
+      "warning": "",
+      "estimated_seconds": 11588,
+      "estimated_filament_g": 32.67,
+      "bridge_toolpath_seconds": 70.3,
+      "pass": true
+    },
+    "stand": {
+      "input_sha256": "d3af93486b507af6102fce9a25697770ef2231bb8407876976d3ee2609ece80a",
+      "return_code": 0,
+      "layers": 261,
+      "support_toolpath_seconds": 0,
+      "warning": "",
+      "estimated_seconds": 10315,
+      "estimated_filament_g": 32.19,
+      "bridge_toolpath_seconds": 433.4,
+      "pass": true
+    },
+    "wall_mount": {
+      "input_sha256": "513537fbeab5e4c010253ba22eb76f73c34e9c60b22c07f9363d336114556354",
+      "return_code": 0,
+      "layers": 78,
+      "support_toolpath_seconds": 0,
+      "warning": "",
+      "estimated_seconds": 12376,
+      "estimated_filament_g": 47.3,
+      "bridge_toolpath_seconds": 1181.3,
+      "pass": true
+    }
+  }
+}

@@ -1,0 +1,710 @@
+{
+  "checks": {
+    "lower_aperture_-62.5_covered_with_1mm_margin": {
+      "uncovered_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_lower_aperture_-62.5_covered_with_1mm_margin": {
+      "uncovered_mm3": 0.0,
+      "pass": true
+    },
+    "lower_aperture_62.5_covered_with_1mm_margin": {
+      "uncovered_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_lower_aperture_62.5_covered_with_1mm_margin": {
+      "uncovered_mm3": 0.0,
+      "pass": true
+    },
+    "installed_screen_vs_case": {
+      "intersection_mm3": 4.65e-05,
+      "pass": true
+    },
+    "complete_touch_fpc_and_glass_vs_case": {
+      "intersection_mm3": 4.65e-05,
+      "pass": true
+    },
+    "complete_lcd_fpc_and_metal_vs_case": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "touch_fpc_front_entry_open": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "lcd_fpc_front_entry_open": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_vs_screen": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_vs_screen": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_vs_speaker": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_vs_screen": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_entry_normal_6": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_entry_normal_6_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_entry_normal_3": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_entry_normal_3_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_entry_normal_1": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_entry_normal_1_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_entry_normal_0": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_entry_normal_0_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_lower_8": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_lower_8_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_lower_6": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_lower_6_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_lower_4": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_lower_4_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_lower_2": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_lower_2_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_lower_0": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_lower_0_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_gravity_seat_blocks_0p3mm": {
+      "blocking_mm3": 2.5676048,
+      "pass": true
+    },
+    "speaker_wide_heads_prevent_normal_pullout": {
+      "blocking_mm3": 11.1731875,
+      "pass": true
+    },
+    "speaker_joint_-62.5_axial_play": {
+      "outward_mm": 0.0303,
+      "inward_mm": 0.0298,
+      "total_mm": 0.0601,
+      "target_mm": 0.06,
+      "intersection_threshold_mm3": 1e-06,
+      "pass": true,
+      "uncovered_with_1mm_margin_mm3": 0.0
+    },
+    "speaker_joint_62.5_axial_play": {
+      "outward_mm": 0.0303,
+      "inward_mm": 0.0298,
+      "total_mm": 0.0601,
+      "target_mm": 0.06,
+      "intersection_threshold_mm3": 1e-06,
+      "pass": true,
+      "uncovered_with_1mm_margin_mm3": 0.0
+    },
+    "speaker_fore_aft_rocking": {
+      "normal_offsets_mm": [
+        -0.0288,
+        -0.0143,
+        0.0002,
+        0.0148,
+        0.0293
+      ],
+      "free_angles_deg": {
+        "-1": [
+          0.002,
+          0.0469,
+          0.0918,
+          0.1348,
+          0.0234
+        ],
+        "1": [
+          0.002,
+          0.0273,
+          0.0547,
+          0.082,
+          0.0273
+        ]
+      },
+      "max_sampled_deg": 0.1348,
+      "limit_deg": 0.3,
+      "limitation": "Five normal positions and two rigid tilt directions, not a continuous sweep or deformation analysis.",
+      "pass": true
+    },
+    "pedestal_entry_normal_6": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_entry_normal_6_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_entry_normal_3": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_entry_normal_3_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_entry_normal_1": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_entry_normal_1_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_entry_normal_0": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_entry_normal_0_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_lower_8": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_lower_8_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_lower_6": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_lower_6_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_lower_4": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_lower_4_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_lower_2": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_lower_2_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_lower_0": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_lower_0_vs_other_module": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "pedestal_gravity_seat_blocks_0p3mm": {
+      "blocking_mm3": 41.192746,
+      "pass": true
+    },
+    "pedestal_wide_heads_prevent_normal_pullout": {
+      "blocking_mm3": 29.7106723,
+      "pass": true
+    },
+    "pedestal_joint_-62.5_axial_play": {
+      "outward_mm": 0.0298,
+      "inward_mm": 0.0298,
+      "total_mm": 0.0596,
+      "target_mm": 0.06,
+      "intersection_threshold_mm3": 1e-06,
+      "pass": true,
+      "lateral_minus_plus_mm": [
+        0.01572,
+        0.01572
+      ],
+      "lateral_total_mm": 0.03145,
+      "approach_max_intersection_mm3": 0.0,
+      "heel_contact_at_0p18_mm3": 0.0003108,
+      "simulated_5mm_neck_free_at_0p029_mm3": 0.0,
+      "simulated_5mm_neck_block_at_0p031_mm3": 0.0136783
+    },
+    "pedestal_joint_62.5_axial_play": {
+      "outward_mm": 0.0298,
+      "inward_mm": 0.0298,
+      "total_mm": 0.0596,
+      "target_mm": 0.06,
+      "intersection_threshold_mm3": 1e-06,
+      "pass": true,
+      "lateral_minus_plus_mm": [
+        0.01572,
+        0.01572
+      ],
+      "lateral_total_mm": 0.03145,
+      "approach_max_intersection_mm3": 0.0,
+      "heel_contact_at_0p18_mm3": 0.0003108,
+      "simulated_5mm_neck_free_at_0p029_mm3": 0.0,
+      "simulated_5mm_neck_block_at_0p031_mm3": 0.0136783
+    },
+    "pedestal_fore_aft_rocking": {
+      "normal_offsets_mm": [
+        -0.0288,
+        -0.0144,
+        0.0,
+        0.0144,
+        0.0288
+      ],
+      "free_angles_deg": {
+        "-1": [
+          0.0059,
+          0.0918,
+          0.1777,
+          0.2617,
+          0.0566
+        ],
+        "1": [
+          0.002,
+          0.0371,
+          0.0703,
+          0.1055,
+          0.0156
+        ]
+      },
+      "max_sampled_deg": 0.2617,
+      "limit_deg": 0.3,
+      "limitation": "Five normal positions and two rigid tilt directions, not a continuous sweep or deformation analysis.",
+      "pass": true
+    },
+    "wall_mount_entry_normal_6": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_entry_normal_3": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_entry_normal_1": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_entry_normal_0": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_lower_8": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_lower_6": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_lower_4": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_lower_2": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_lower_0": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_gravity_seat_blocks_0p3mm": {
+      "blocking_mm3": 3.0432793,
+      "pass": true
+    },
+    "wall_mount_wide_heads_prevent_normal_pullout": {
+      "blocking_mm3": 11.1731875,
+      "pass": true
+    },
+    "wall_mount_joint_-62.5_axial_play": {
+      "outward_mm": 0.0303,
+      "inward_mm": 0.0298,
+      "total_mm": 0.0601,
+      "target_mm": 0.06,
+      "intersection_threshold_mm3": 1e-06,
+      "pass": true
+    },
+    "wall_mount_joint_62.5_axial_play": {
+      "outward_mm": 0.0303,
+      "inward_mm": 0.0298,
+      "total_mm": 0.0601,
+      "target_mm": 0.06,
+      "intersection_threshold_mm3": 1e-06,
+      "pass": true
+    },
+    "wall_mount_fore_aft_rocking": {
+      "normal_offsets_mm": [
+        -0.0288,
+        -0.0143,
+        0.0002,
+        0.0148,
+        0.0293
+      ],
+      "free_angles_deg": {
+        "-1": [
+          0.0,
+          0.0117,
+          0.0234,
+          0.0352,
+          0.0273
+        ],
+        "1": [
+          0.002,
+          0.0488,
+          0.0957,
+          0.1406,
+          0.0234
+        ]
+      },
+      "max_sampled_deg": 0.1406,
+      "limit_deg": 0.3,
+      "limitation": "Five normal positions and two rigid tilt directions, not a continuous sweep or deformation analysis.",
+      "pass": true
+    },
+    "mic_-68_clear_case": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "mic_-68_clear_pedestal": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "mic_-68_clear_wall_mount": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "mic_68_clear_case": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "mic_68_clear_pedestal": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "mic_68_clear_wall_mount": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_bottom_cable_exit_open": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_bottom_cable_exit_vs_case": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_usb_side_cable_route_open": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_usb_side_cable_route_vs_case": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_m4_screws_clear_plate": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_m4_screws_clear_case": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_envelope_min": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_envelope_nominal": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_envelope_max": {
+      "intersection_mm3": 0.0,
+      "pass": true,
+      "grille_open_area_mm2": 1665.97,
+      "through_slots": 27,
+      "seat_missing_mm3": 0.0,
+      "grille_gap_blocked_mm3": 0.0
+    },
+    "speaker_push_into_rigid_box_-25": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "speaker_push_into_rigid_box_-10": {
+      "intersection_mm3": 0.0,
+      "pass": true,
+      "end_tabs": 4,
+      "clip_back_clearance_blocked_mm3": 0.0
+    },
+    "speaker_push_into_rigid_box_0": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wire_0_vs_case": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wire_0_vs_pod": {
+      "intersection_mm3": 0.0,
+      "pass": true,
+      "max_speaker_intersection_mm3": 0.0
+    },
+    "wire_4_vs_case": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wire_4_vs_pod": {
+      "intersection_mm3": 0.0,
+      "pass": true,
+      "max_speaker_intersection_mm3": 0.0
+    },
+    "wire_8_vs_case": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wire_8_vs_pod": {
+      "intersection_mm3": 0.0,
+      "pass": true,
+      "max_speaker_intersection_mm3": 0.0
+    },
+    "board_speaker_plug_allowance": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "board_speaker_wire_channel": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "board_speaker_wire_vs_electronics": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "plug_recess_preserves_outer_skin": {
+      "missing_mm3": 0.0,
+      "pass": true
+    },
+    "channel_recess_preserves_outer_skin": {
+      "missing_mm3": 0.0,
+      "pass": true
+    },
+    "plug_recess_sidewall_is_continuous": {
+      "inner_land_mm": 1.5,
+      "missing_mm3": 0.0,
+      "pass": true
+    },
+    "TF_card_path": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "top_camera_ribbon_exit": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "camera_exit_vs_speaker": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "camera_exit_vs_pedestal": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "camera_exit_vs_wall_mount": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "camera_front_entry_open": {
+      "nominal_entry_mm3": 0.0,
+      "throat_mm3": 0.0,
+      "nominal_width_mm": 10.0,
+      "throat_width_mm": 8.4,
+      "pass": true
+    },
+    "camera_notch_preserves_rear_web": {
+      "missing_mm3": 0.0,
+      "shoulders_missing_mm3": 0.0,
+      "hood_missing_mm3": 0.0,
+      "flank_missing_mm3": 0.0,
+      "flank_over_mm3": 0.0,
+      "hood_shape_missing_mm3": 0.0,
+      "cavity_blocked_mm3": 0.0,
+      "slot_width_mm": 10.0,
+      "slot_depth_mm": 10.0,
+      "rear_web_depth_mm": 11.8,
+      "cover_height_mm": 8.0,
+      "cover_width_mm": 14.0,
+      "cover_depth_mm": 12.0,
+      "cover_wall_mm": 2.0,
+      "cover_top_round_mm": 3.0,
+      "pass": true
+    },
+    "max_lens_insertion_30": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "max_lens_insertion_20": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "max_lens_insertion_12": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "max_lens_insertion_8": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "max_lens_insertion_5": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "max_lens_insertion_3": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "max_lens_insertion_1": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "max_lens_insertion_0": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "glass_short_edge_allowance_-0.1": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "glass_short_edge_allowance_0.1": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "standard_tile_fits_at_-62.5_20.0": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "standard_tile_fits_at_62.5_20.0": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "standard_tile_fits_at_-62.5_-28.0": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "standard_tile_fits_at_62.5_-28.0": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    }
+  },
+  "notes": {
+    "revision": "current",
+    "screen_reference": {
+      "basis": "Prototype confirms the current glass fit; both FPC entries require open front notches.",
+      "unchanged": "All original components and complete FPC loops retained; no geometry exclusions.",
+      "flex_only_exclusion": null,
+      "limitation": "Vendor FPC pose and independent front-entry allowance prisms are checked, not cable strain or arbitrary folded routes.",
+      "drawing_glass_nominal_mm": [
+        164.28,
+        99.74,
+        1.9
+      ],
+      "step_glass_front_outline_mm": [
+        164.28,
+        99.17
+      ],
+      "step_glass_rear_outline_mm": [
+        163.88,
+        98.77
+      ],
+      "glass_centre_y_mm": 0.5
+    },
+    "screen_case_candidate_count": 13,
+    "total_screen_components": 1339,
+    "candidate_culling": "Only AABBs wholly in guaranteed empty core X +/-82.44,Y[-47.95,49.95],Z(1.9,14.79) excluded.",
+    "mechanical_only": "Gravity mount is a project mechanical interface, not an electrical standard.",
+    "load": "Opposite slot orientations seat both loads under gravity; no auxiliary lock. Lift along the rear plane to remove.",
+    "speaker_pod": "Four frame seats and end clips. Clearance and open grille area are geometric checks, not predictions of cone excursion, clip stress, sound quality or fatigue.",
+    "stand": "Flat shoulders, tapered heels. Lateral play at nominal Z. Approach tested at +/-0.09 mm lateral offset with 6, 3 and 1 mm to go. Heel contact is tested before the 0.20 mm end stop. No friction strips, deformation, wear or pull force modelled.",
+    "camera": "10 mm wide top-centre slot open from the screen face to Z=10 mm; rounded rear corners; 11.8 mm rear wall depth retained. The rim either side of the slot stays continuous and covers the camera area. The former rearward ribbon hole is closed. A narrowed arched hood covers the front of the top edge: 14 mm wide, 8 mm high, 2 mm uniform walls (3 mm outer / 1 mm inner top rounds), and a 10 x 6 x 12 mm cavity flush with the 10 mm slot, sized from the real prototype camera photo (~8.5 x 8.5 mm head). Behind the arch the roof slopes smoothly back to the rim to Z=22 mm (~51 deg from horizontal) for support-free printing.",
+    "camera_limitation": "Hood dimensions were narrowed from real prototype photo feedback (~8.5 x 8.5 mm head inside previous 18 x 10 mm hood). Full internal flex routing and optical field of view still require physical confirmation on the updated print.",
+    "wall_mount": "One-piece 10 mm flush wall-mount backplate sharing the reversed lower gravity hooks (X=\u00b162.5, Y=-28, 8 mm downward drop), broad upper support rail, four 90 x 60 mm M4 countersunk/counterbored wall holes, +X (front-left USB side) cable transition guide covering both USB-C ports, and a 24 x 7.8 mm bottom cable pass-through exit. Covers lower mounting slots with >=1 mm margin and clears both 3.2 mm microphone rays.",
+    "printing": "Support disabled; geometry-audited continuous growth and short two-ended bridges.",
+    "limitations": "Discrete positions, not continuous sweep, strength or fatigue simulation. No anti-lift retention is intended.",
+    "physical_fit": "Maintainer physical prototype confirms glass fit and camera narrowing direction. Narrowed camera hood, ribbed lightened shell, flush wall-mount backplate and other corrected features await another physical check.",
+    "fpc_entry": "Independent front-to-recess ribbon allowance prisms check both entrances; installed vendor FPC clearance alone does not establish installability.",
+    "hook_clearance": "Real local joints checked in both normal directions; target total free travel 0.06 mm. Whole-module rocking is sampled at five normal positions in both tilt directions. Tight nominal clearance requires physical rechecking.",
+    "speaker_plug": "Board-side PH2.0 position from vendor model. Provisional 10 x 6.5 x 5.5 mm mating allowance; PH reference housing XY is 5.8 x 4.5 mm (JST ePH.pdf), not a measurement or identification of the user plug."
+  },
+  "model_source_sha256": {
+    "cad/build_design.py": "0e7975646fa4f8fa2fa37dbdad896c4ff7c964908a2929c22b072ac992406301",
+    "cad/interface.py": "ae50706ee94b9e46cf1f3a3a67edecbdf6d0d83d99aa7c6b70bd9366bcd2d184",
+    "cad/parameters.json": "f4d91be9f911489f14af422110e17d13d45562396f65b80e2e5b59df7c8b75c6",
+    "cad/primitives.py": "d62573624e6a37a3c90abce3d47e9c9f9887cc750b8377e01e408c0d8a653f23",
+    "cad/screen_geometry.py": "2398005a6425eda77470c13dca314a9f4ae2fe67b025bee9aeb041aa361e9013",
+    "cad/speaker.py": "1b17b6fb662ce9fec045cc77508ed2133fff47aac70a6c8469186995ee378dbc",
+    "cad/stand.py": "10c2a858be990347265b369b7dc6d8f188b6744d7f30c7bc5dc7b765b1cbf404",
+    "cad/wall_mount.py": "c1658b065d3a0c0e19f3c34a78a87cdfbd9a52c6f366a70674645ea302be900a",
+    "cad/wire_route.py": "ed2fd86c470e4966307f7a37fcda6b1ecba843840982820bb38b80915d7da800"
+  },
+  "stl_sha256": {
+    "output/current/STL/shell.stl": "ce76624d8210da9e941f446ef765bf375f36553e59e4e7a7874491d5adab9eb3",
+    "output/current/STL/speaker.stl": "6ca35222e38eb09e8c9d4c7315b50dfbb4e09266ccfd9ee7e390487a99509a43",
+    "output/current/STL/stand.stl": "d3af93486b507af6102fce9a25697770ef2231bb8407876976d3ee2609ece80a",
+    "output/current/STL/wall_mount.stl": "513537fbeab5e4c010253ba22eb76f73c34e9c60b22c07f9363d336114556354"
+  },
+  "brep_sha256": {
+    "output/current/verification/shell.brep": "bae993794f0469c0f0914b0c2578cf99015dd4cd2f2f251ff37a33b5a37f6d7d",
+    "output/current/verification/speaker.brep": "74227e9864b6af1b583553bea49b3db091d09ee6bd614f6282273109b5acd8f6",
+    "output/current/verification/speaker_clips.brep": "32712eba96f877bb30a71ca208f7f6afed719aae8ce31a157665a8447f8df36a",
+    "output/current/verification/stand.brep": "143cb82f21b8deab990e79fb0ffe3a807ee870bb37ed96680a43974a6690beb3",
+    "output/current/verification/wall_mount.brep": "6424fed25c4745c0b68433231ed170cf585f581f97ff736b92da71e9bb9b9abd"
+  },
+  "vendor_sha256": "f2104dc257ee8575459ddf74404e32faf81e4bcda23a8bfec23b6604c089986c"
+}

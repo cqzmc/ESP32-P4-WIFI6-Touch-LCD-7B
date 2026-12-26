@@ -1,0 +1,96 @@
+{
+  "revision": "current",
+  "parts": {
+    "speaker": {
+      "file": "speaker.stl",
+      "layer_height_mm": 0.2,
+      "self_support_allowance_mm": 0.28,
+      "layers_checked": 167,
+      "bridge_limit_mm": 4.5,
+      "maximum_gap_from_previous_mm": 0,
+      "maximum_two_end_bridge_mm": 0,
+      "bridge_regions": [],
+      "unsupported_regions": [],
+      "new_islands": [],
+      "pass": true
+    },
+    "stand": {
+      "file": "stand.stl",
+      "layer_height_mm": 0.2,
+      "self_support_allowance_mm": 0.28,
+      "layers_checked": 261,
+      "bridge_limit_mm": 4.5,
+      "maximum_gap_from_previous_mm": 0,
+      "maximum_two_end_bridge_mm": 0,
+      "bridge_regions": [],
+      "unsupported_regions": [],
+      "new_islands": [],
+      "pass": true,
+      "fin_bending_estimate": {
+        "sections_per_fin": 88,
+        "step_mm": 0.4,
+        "wall_band_mm": 1.6,
+        "assumed_vertical_N": 5,
+        "eccentricity_mm": 30,
+        "horizontal_N": 2,
+        "lever_mm": 120,
+        "peak_nominal_MPa": 1.46,
+        "peak_height_mm": 38.9,
+        "area_at_peak_mm2": 80.57,
+        "section_modulus_at_peak_mm3": 278.9,
+        "limitations": "One fin with full example moment, ideal perimeter only. No material limit, hook stress, root concentration, layer bonding, creep or stability prediction."
+      }
+    },
+    "wall_mount": {
+      "file": "wall_mount.stl",
+      "layer_height_mm": 0.2,
+      "self_support_allowance_mm": 0.28,
+      "layers_checked": 78,
+      "bridge_limit_mm": 4.5,
+      "maximum_gap_from_previous_mm": 0,
+      "maximum_two_end_bridge_mm": 0,
+      "bridge_regions": [],
+      "unsupported_regions": [],
+      "new_islands": [],
+      "pass": true
+    }
+  },
+  "features": {
+    "camera_notch": {
+      "file": "shell.stl",
+      "region_print_xy_mm": [
+        -20.0,
+        -56.685,
+        20.0,
+        -44.585
+      ],
+      "layer_height_mm": 0.2,
+      "layers_checked": 110,
+      "self_support_allowance_mm": 0.28,
+      "bridging_allowed": false,
+      "maximum_unsupported_area_mm2": 0.0,
+      "unsupported_regions": [],
+      "new_islands": [],
+      "pass": true
+    }
+  },
+  "method": "0.20 mm horizontal sections; previous-layer footprint; two-ended bridge tests with 0.20 mm bead overlap at anchors; separate from slicer support switch.",
+  "limitation": "Geometric audit, not physical filament-flow or strength validation.",
+  "model_source_sha256": {
+    "cad/build_design.py": "0e7975646fa4f8fa2fa37dbdad896c4ff7c964908a2929c22b072ac992406301",
+    "cad/interface.py": "ae50706ee94b9e46cf1f3a3a67edecbdf6d0d83d99aa7c6b70bd9366bcd2d184",
+    "cad/parameters.json": "f4d91be9f911489f14af422110e17d13d45562396f65b80e2e5b59df7c8b75c6",
+    "cad/primitives.py": "d62573624e6a37a3c90abce3d47e9c9f9887cc750b8377e01e408c0d8a653f23",
+    "cad/screen_geometry.py": "2398005a6425eda77470c13dca314a9f4ae2fe67b025bee9aeb041aa361e9013",
+    "cad/speaker.py": "1b17b6fb662ce9fec045cc77508ed2133fff47aac70a6c8469186995ee378dbc",
+    "cad/stand.py": "10c2a858be990347265b369b7dc6d8f188b6744d7f30c7bc5dc7b765b1cbf404",
+    "cad/wall_mount.py": "c1658b065d3a0c0e19f3c34a78a87cdfbd9a52c6f366a70674645ea302be900a",
+    "cad/wire_route.py": "ed2fd86c470e4966307f7a37fcda6b1ecba843840982820bb38b80915d7da800"
+  },
+  "stl_sha256": {
+    "output/current/STL/shell.stl": "ce76624d8210da9e941f446ef765bf375f36553e59e4e7a7874491d5adab9eb3",
+    "output/current/STL/speaker.stl": "6ca35222e38eb09e8c9d4c7315b50dfbb4e09266ccfd9ee7e390487a99509a43",
+    "output/current/STL/stand.stl": "d3af93486b507af6102fce9a25697770ef2231bb8407876976d3ee2609ece80a",
+    "output/current/STL/wall_mount.stl": "513537fbeab5e4c010253ba22eb76f73c34e9c60b22c07f9363d336114556354"
+  }
+}
