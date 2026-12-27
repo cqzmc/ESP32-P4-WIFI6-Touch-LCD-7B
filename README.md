@@ -24,11 +24,11 @@ Ready-to-print **Bambu Lab X2D `.3mf`** · Universal **STL / STEP** · Parametri
 
 ## Highlights
 
-- **4-Part Support-Free Print** — 一体微凸护边主壳、弧形格栅喇叭盒（适配 45100 喇叭）、20° 双翼桌面底座、贴墙薄型壁挂底板，均针对 0 支撑直打设计；屏幕沿用原装 4×M2.5×8 mm 螺丝直锁，无需预埋螺母。
+- **4-Part Support-Free Print** — 一体微凸护边主壳、弧形格栅喇叭盒（适配 45100 喇叭）、20° 双翼桌面底座、5.4 mm 超薄 T 筋多场景壁挂背板（中央 Ø42 mm 穿墙孔 + VESA 75×75 / 86 暗盒 / 100 mm 葫芦挂孔 / 6 处卡扣扎带槽），均针对 0 支撑直打设计；屏幕沿用原装 4×M2.5×8 mm 螺丝直锁，无需预埋螺母。
 - **Bambu Lab X2D Out-of-the-Box** — 提供已排盘切片的 `.3mf` 工程（0.20 mm 层高 / 4 墙 Arachne / 15% Gyroid / 0 支撑），Bambu Studio 双击即打，亦兼容后续 Bambu Handy 发布。
 - **Gravity-Lock Modular System** — 背部 125 mm 间距、8 mm 行程重力挂槽（名义前后总余量 0.06 mm），桌面底座与壁挂底板可秒换；附 `expansion_adapter.step` 方便自制扩展挂件。
 - **Ribbed Lightweight Shell** — 非功能区背板减薄至 1.2 mm + 6.2 mm 通高 T 型内部加强筋，双 FPC 直通屏幕面开放入口，顶部双弧肩线与边框相切，保留 10 × 6 × 12 mm 摄像头内腔。
-- **CAD Checks** — 140 项含原厂板卡及完整排线的装配干涉检查、0.20 mm 逐层承托审计与 GitHub Actions 跨平台重建比对。
+- **CAD Checks** — 146 项含原厂板卡、完整排线及多场景壁挂孔位的装配干涉检查、0.20 mm 逐层承托审计与 GitHub Actions 跨平台重建比对。
 
 ---
 
@@ -40,10 +40,10 @@ Ready-to-print **Bambu Lab X2D `.3mf`** · Universal **STL / STEP** · Parametri
 
 | File | Filament | Plates & Parts | Est. Filament | Est. Time |
 |---|---|---|---:|---:|
-| [`ESP32-P4-7B_X2D_PLA_all_4parts.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_all_4parts.3mf) | Bambu PLA Basic | P1: Shell + Speaker + Stand<br>P2: Wall Mount | 138.92 g<br>51.35 g | 3h 54m<br>1h 19m |
+| [`ESP32-P4-7B_X2D_PLA_all_4parts.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_all_4parts.3mf) | Bambu PLA Basic | P1: Shell + Speaker + Stand<br>P2: Wall Mount | 138.92 g<br>29.11 g | 3h 54m<br>51m |
 | [`ESP32-P4-7B_X2D_PLA_desk_kit.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_desk_kit.3mf) | Bambu PLA Basic | P1: Shell + Speaker + Stand | 138.92 g | 3h 54m |
-| [`ESP32-P4-7B_X2D_PLA_wall_kit.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_wall_kit.3mf) | Bambu PLA Basic | P1: Shell + Wall Mount | 121.94 g | 3h 07m |
-| [`ESP32-P4-7B_X2D_PETG_all_4parts.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PETG_all_4parts.3mf) | Generic PETG | P1: Shell + Speaker + Stand<br>P2: Wall Mount | 135.74 g<br>50.17 g | 4h 40m<br>1h 33m |
+| [`ESP32-P4-7B_X2D_PLA_wall_kit.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PLA_wall_kit.3mf) | Bambu PLA Basic | P1: Shell + Wall Mount | 99.70 g | 2h 40m |
+| [`ESP32-P4-7B_X2D_PETG_all_4parts.3mf`](output/current/3MF/ESP32-P4-7B_X2D_PETG_all_4parts.3mf) | Generic PETG | P1: Shell + Speaker + Stand<br>P2: Wall Mount | 135.74 g<br>28.44 g | 4h 40m<br>1h 01m |
 
 ### Universal Source Files
 
@@ -52,7 +52,7 @@ Ready-to-print **Bambu Lab X2D `.3mf`** · Universal **STL / STEP** · Parametri
 | **Shell** 主壳 | 172.25 × 113.17 × 22.6 | Rear flat on bed | [`shell.stl`](output/current/STL/shell.stl) | [`shell.step`](output/current/STEP/shell.step) |
 | **Speaker Pod** 喇叭盒 | 138.8 × 49.6 × 33.45 | Grille flat on bed | [`speaker.stl`](output/current/STL/speaker.stl) | [`speaker.step`](output/current/STEP/speaker.step) |
 | **Desk Stand** 双翼底座 | 146 × 104 × 52.3 | Plinth flat on bed | [`stand.stl`](output/current/STL/stand.stl) | [`stand.step`](output/current/STEP/stand.step) |
-| **Wall Mount** 壁挂底板 | 152 × 88 × 15.68 | Wall face on bed, hooks up | [`wall_mount.stl`](output/current/STL/wall_mount.stl) | [`wall_mount.step`](output/current/STEP/wall_mount.step) |
+| **Wall Mount** 壁挂底板 | 152 × 88 × 11.08 | Wall face on bed, hooks up | [`wall_mount.stl`](output/current/STL/wall_mount.stl) | [`wall_mount.step`](output/current/STEP/wall_mount.step) |
 
 > 装配与扩展：[`assembly.step`](output/current/STEP/assembly.step) · [`expansion_adapter.step`](output/current/STEP/expansion_adapter.step)
 
@@ -64,7 +64,7 @@ Ready-to-print **Bambu Lab X2D `.3mf`** · Universal **STL / STEP** · Parametri
 
 1. **切片打印**：0.4 mm 喷嘴 / 0.20 mm 层高 / 4 圈墙（Arachne）/ 15% Gyroid / **关闭支撑** / 保持 100% 原比例与默认朝向（勿缩放或自动摆正）。
 2. **先接线再装屏**：装入 45100 喇叭并穿线接好主板、压入内侧走线槽 → 从 USB/开关侧斜放入屏（左侧 3.85 mm 居中叉口零预弯直入）、理顺双 FPC 与摄像头 → 背面拧紧原装 4 颗 M2.5×8 mm 螺丝。
-3. **重力挂接**：上排下滑 8 mm 挂喇叭盒；下排主机下放 8 mm 落座桌面底座或贴墙壁挂底板（壁挂使用 4×M4 螺丝固定，90° Type-C 线经右侧导槽从底部 24×7.8 mm 出线口穿出）。
+3. **重力挂接**：上排下滑 8 mm 挂喇叭盒；下排主机下放 8 mm 落座桌面底座或 5.4 mm 超薄多场景壁挂背板（支持中央 Ø42 mm 穿墙走线、VESA 75×75、86 暗盒 60 mm、100 mm 葫芦挂孔、100×60 mm M4 螺丝、顶部水平微调孔、6 处卡扣/扎带槽及 20×4.4 mm 底部出线口）。
 
 ---
 
@@ -144,7 +144,7 @@ python cad/export_3mf.py          # Optional: re-slice X2D .3mf (requires Bambu 
 | Check | Result | Notes |
 |---|---|---|
 | Solid & Mesh | 4/4 valid single solids, watertight | `output/current/verification/print_validation.json` |
-| Assembly Fit | 140/140 pass | Includes vendor FPCs, glass insertion, side access, 6 joints and wall mount |
+| Assembly Fit | 146/146 pass | Includes vendor FPCs, glass insertion, side access, 6 joints and multi-scene wall mount |
 | Layer Audit | 3 modules + camera, controls and ports pass | 0.20 mm sections, two-ended bridges allowed at ports and buttons |
 | X2D Slicing | 4 parts + 4 `.3mf` kits pass | Bambu Studio 02.09.02.65 (Arachne), 0 support toolpath, 0 warnings |
 

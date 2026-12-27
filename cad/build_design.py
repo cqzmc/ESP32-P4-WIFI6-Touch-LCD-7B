@@ -139,7 +139,7 @@ print('Stand: swept fins, open-centre plinth and tapered hooks',flush=True)
 stand,features=build_stand()
 for name,shape in features.items():shape.exportBrep(str(OUT/'verification'/f'feature_stand_{name}.brep'))
 
-print('Wall mount: one-piece flush backplate, M4 holes, bottom & USB-side cable guides',flush=True)
+print('Wall mount: slim 5.4 mm monocoque T-rib backplate, Ø42 mm through-wall hole, multi-scene mounts',flush=True)
 wall_mount,wm_features=build_wall_mount()
 for name,shape in wm_features.items():shape.exportBrep(str(OUT/'verification'/f'feature_wall_mount_{name}.brep'))
 

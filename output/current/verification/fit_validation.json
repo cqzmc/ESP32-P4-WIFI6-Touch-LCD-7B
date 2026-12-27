@@ -476,6 +476,10 @@
       "intersection_mm3": 0.0,
       "pass": true
     },
+    "wall_mount_center_wall_hole_open": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
     "wall_mount_bottom_cable_exit_open": {
       "intersection_mm3": 0.0,
       "pass": true
@@ -497,6 +501,26 @@
       "pass": true
     },
     "wall_mount_m4_screws_clear_case": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_keyholes_clear_plate": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_keyholes_clear_case": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_86box_slots_clear_plate": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_86box_slots_clear_case": {
+      "intersection_mm3": 0.0,
+      "pass": true
+    },
+    "wall_mount_top_slot_and_clips_clear_plate": {
       "intersection_mm3": 0.0,
       "pass": true
     },
@@ -760,7 +784,7 @@
     "camera": "Tangent double arcs blend a 28 mm shoulder into the top rim. Open 10 x 6 mm cavity with 12 mm depth from glass datum, R1 inside. Rear slope runs out at the Z21 bevel.",
     "camera_limitation": "8.5 mm head estimate from the initial prototype. Recheck lens position, field of view and flex routing on the new print.",
     "side_access": "Bed-level XY-plane flexures: 14.0 mm X torsion-bending bar with zero-prebend 3.85 mm self-centering slider fork (\u00b12.30 mm travel) and 8.0 mm X diving-board dual keys (0.25 mm static gap, 0.75 mm travel stop). Assumed 0.25 mm key stroke and mirrored opposite slide position. Kinematic checks only, no retention force, creep or cyclic test. Assumed R1 plug bodies 16 x 8.8 mm (A) and 12 x 6 mm (C).",
-    "wall_mount": "One-piece 10 mm flush wall-mount backplate sharing the reversed lower gravity hooks (X=\u00b162.5, Y=-28, 8 mm downward drop), broad upper support rail, four 90 x 60 mm M4 countersunk/counterbored wall holes, +X (front-left USB side) cable transition guide covering both USB-C ports, and a 24 x 7.8 mm bottom cable pass-through exit. Covers lower mounting slots with >=1 mm margin and clears both 3.2 mm microphone rays.",
+    "wall_mount": "One-piece 5.4 mm slim monocoque T-rib wall-mount backplate (1.6 mm solid deck + 5.4 mm perimeter flange & orthogonal ribs) sharing the reversed lower gravity hooks (X=\u00b162.5, Y=-28, 8 mm drop), central \u00d842 mm closed through-wall cable hole, VESA 75 x 75 mm M4 holes, 86-box 60 mm horizontal slots (57-63 mm), dual 100 mm keyhole hanging slots + matching 100 x 60 mm lower M4 holes, top-center \u00b15 mm leveling slot, 6 recessed snap-clip/buckle/zip-tie slots, +X USB side cable corridor (4.4 mm deep) and 20 x 4.4 mm bottom cable exit. Covers lower mounting slots with >=1 mm margin and clears both 3.2 mm microphone rays.",
     "printing": "Support disabled; geometry-audited continuous growth and short two-ended bridges.",
     "limitations": "Discrete positions, not continuous sweep, strength or fatigue simulation. No anti-lift retention is intended.",
     "physical_fit": "Maintainer physical prototype confirms glass fit and camera narrowing direction. Blended camera crown, 0.60 mm lip, integral controls, flush wall-mount backplate and other corrected features await another physical check.",
@@ -769,29 +793,29 @@
     "speaker_plug": "Board-side PH2.0 position from vendor model. Provisional 10 x 6.5 x 5.5 mm mating allowance; PH reference housing XY is 5.8 x 4.5 mm (JST ePH.pdf), not a measurement or identification of the user plug."
   },
   "model_source_sha256": {
-    "cad/build_design.py": "33583ac4e81e137f946aa8bace6f83b02ff6d5be886c3cdcf6e3ae28d024f374",
+    "cad/build_design.py": "305579240da2fd52b7b8ef2f4c8212bd8fbeb4dffa0f063d40dbdf0d22416611",
     "cad/interface.py": "ae50706ee94b9e46cf1f3a3a67edecbdf6d0d83d99aa7c6b70bd9366bcd2d184",
-    "cad/parameters.json": "4b3937f70c1d7b388b292db9d0500687c47d9bde39332bbaa3934d27f82f7356",
+    "cad/parameters.json": "5772c7a1d76aed501c5dbfad553d29e4d927d4102b17d21d3d1c8b910bf34018",
     "cad/primitives.py": "d62573624e6a37a3c90abce3d47e9c9f9887cc750b8377e01e408c0d8a653f23",
     "cad/screen_geometry.py": "b56c5602549d49bfb776b6db750f0b7c6027ba3aecd54deccfd8a5ae801c9553",
     "cad/side_controls.py": "c98c42770bae0ce6aeb296899917768da1d373860806c35eefce955aa229b140",
     "cad/speaker.py": "1b17b6fb662ce9fec045cc77508ed2133fff47aac70a6c8469186995ee378dbc",
     "cad/stand.py": "10c2a858be990347265b369b7dc6d8f188b6744d7f30c7bc5dc7b765b1cbf404",
-    "cad/wall_mount.py": "c1658b065d3a0c0e19f3c34a78a87cdfbd9a52c6f366a70674645ea302be900a",
+    "cad/wall_mount.py": "2067db75239fdf7d0d1ffbfb41910bcf8897231c2164d294cd0d5a84531cdfc3",
     "cad/wire_route.py": "ed2fd86c470e4966307f7a37fcda6b1ecba843840982820bb38b80915d7da800"
   },
   "stl_sha256": {
     "output/current/STL/shell.stl": "3161b5bab5fbf1fbb3d69caee185f2e6864ad28e472c9d1d3ed5f8a52efb4053",
     "output/current/STL/speaker.stl": "6ca35222e38eb09e8c9d4c7315b50dfbb4e09266ccfd9ee7e390487a99509a43",
     "output/current/STL/stand.stl": "d3af93486b507af6102fce9a25697770ef2231bb8407876976d3ee2609ece80a",
-    "output/current/STL/wall_mount.stl": "513537fbeab5e4c010253ba22eb76f73c34e9c60b22c07f9363d336114556354"
+    "output/current/STL/wall_mount.stl": "244a756310aa37b1af2ab0f160e4db7eeecd7a88fe04db5b318af8e5cc1787d3"
   },
   "brep_sha256": {
     "output/current/verification/shell.brep": "614a2cbf9465c1c086b52bb7d429266dde79bc22744c1a65ca47ae760ebfce22",
     "output/current/verification/speaker.brep": "74227e9864b6af1b583553bea49b3db091d09ee6bd614f6282273109b5acd8f6",
     "output/current/verification/speaker_clips.brep": "32712eba96f877bb30a71ca208f7f6afed719aae8ce31a157665a8447f8df36a",
     "output/current/verification/stand.brep": "143cb82f21b8deab990e79fb0ffe3a807ee870bb37ed96680a43974a6690beb3",
-    "output/current/verification/wall_mount.brep": "6424fed25c4745c0b68433231ed170cf585f581f97ff736b92da71e9bb9b9abd"
+    "output/current/verification/wall_mount.brep": "6f293f635f0685f793d44f606c1aafef762e9fe483fe9e2e86ecc32ef491aa9a"
   },
   "vendor_sha256": "f2104dc257ee8575459ddf74404e32faf81e4bcda23a8bfec23b6604c089986c"
 }

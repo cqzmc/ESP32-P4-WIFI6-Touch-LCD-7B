@@ -151,21 +151,21 @@
     "camera_cover_depth": 12.0,
     "wall_mount_width": 152.0,
     "wall_mount_height": 88.0,
-    "wall_mount_thickness": 10.0,
-    "wall_mount_back_floor": 2.2,
-    "wall_mount_channel_depth": 7.8,
+    "wall_mount_thickness": 5.4,
+    "wall_mount_back_floor": 1.6,
+    "wall_mount_channel_depth": 4.4,
     "wall_mount_hook_y": -28.0,
     "wall_mount_screw_pattern": [
-      90.0,
+      100.0,
       60.0
     ],
-    "wall_mount_screw_size": "M4 countersunk or pan-head",
+    "wall_mount_screw_size": "M4 countersunk or pan-head (VESA 75x75, 86-box 60 mm, 100x60 mm, 100 mm keyholes)",
     "wall_mount_bottom_cable_exit": [
-      24.0,
-      7.8
+      20.0,
+      4.4
     ],
-    "wall_mount_usb_side_guide": "+X (front-left USB side), Y=-42.2..+12.0 mm",
-    "wall_mount_style": "one_piece_flush_wall_plate",
+    "wall_mount_usb_side_guide": "+X (front-left USB side), Y=-42.2..+4.0 mm -> Y=-19.5..-8.5 mm corridor",
+    "wall_mount_style": "slim_monocoque_trib_multiscene_wall_plate",
     "shell_rear_skin_recessed": 1.2,
     "shell_side_wall_thinned": 2.0,
     "shell_top_wall_thinned": 2.235,
@@ -238,7 +238,18 @@
       1.2
     ],
     "slider_tower_width": 3.6,
-    "slider_static_prebend_mm": 0.0
+    "slider_static_prebend_mm": 0.0,
+    "wall_mount_center_hole_diameter": 42.0,
+    "wall_mount_vesa_pattern": [
+      75.0,
+      75.0
+    ],
+    "wall_mount_86box_pitch_mm": [
+      57.0,
+      63.0
+    ],
+    "wall_mount_keyhole_pitch_mm": 100.0,
+    "wall_mount_clip_slot_count": 6
   },
   "parts": {
     "shell": {
@@ -284,9 +295,9 @@
       "bbox_mm": [
         152.0,
         88.0,
-        15.681
+        11.081
       ],
-      "volume_cm3": 78.943,
+      "volume_cm3": 25.342,
       "z_min": 0.0
     }
   },
@@ -304,21 +315,21 @@
     "Physical prototype confirms glass fit; the blended camera crown, ribbed lightened shell, flush wall-mount backplate and other corrected features require a physical recheck."
   ],
   "model_source_sha256": {
-    "cad/build_design.py": "33583ac4e81e137f946aa8bace6f83b02ff6d5be886c3cdcf6e3ae28d024f374",
+    "cad/build_design.py": "305579240da2fd52b7b8ef2f4c8212bd8fbeb4dffa0f063d40dbdf0d22416611",
     "cad/interface.py": "ae50706ee94b9e46cf1f3a3a67edecbdf6d0d83d99aa7c6b70bd9366bcd2d184",
-    "cad/parameters.json": "4b3937f70c1d7b388b292db9d0500687c47d9bde39332bbaa3934d27f82f7356",
+    "cad/parameters.json": "5772c7a1d76aed501c5dbfad553d29e4d927d4102b17d21d3d1c8b910bf34018",
     "cad/primitives.py": "d62573624e6a37a3c90abce3d47e9c9f9887cc750b8377e01e408c0d8a653f23",
     "cad/screen_geometry.py": "b56c5602549d49bfb776b6db750f0b7c6027ba3aecd54deccfd8a5ae801c9553",
     "cad/side_controls.py": "c98c42770bae0ce6aeb296899917768da1d373860806c35eefce955aa229b140",
     "cad/speaker.py": "1b17b6fb662ce9fec045cc77508ed2133fff47aac70a6c8469186995ee378dbc",
     "cad/stand.py": "10c2a858be990347265b369b7dc6d8f188b6744d7f30c7bc5dc7b765b1cbf404",
-    "cad/wall_mount.py": "c1658b065d3a0c0e19f3c34a78a87cdfbd9a52c6f366a70674645ea302be900a",
+    "cad/wall_mount.py": "2067db75239fdf7d0d1ffbfb41910bcf8897231c2164d294cd0d5a84531cdfc3",
     "cad/wire_route.py": "ed2fd86c470e4966307f7a37fcda6b1ecba843840982820bb38b80915d7da800"
   },
   "stl_sha256": {
     "output/current/STL/shell.stl": "3161b5bab5fbf1fbb3d69caee185f2e6864ad28e472c9d1d3ed5f8a52efb4053",
     "output/current/STL/speaker.stl": "6ca35222e38eb09e8c9d4c7315b50dfbb4e09266ccfd9ee7e390487a99509a43",
     "output/current/STL/stand.stl": "d3af93486b507af6102fce9a25697770ef2231bb8407876976d3ee2609ece80a",
-    "output/current/STL/wall_mount.stl": "513537fbeab5e4c010253ba22eb76f73c34e9c60b22c07f9363d336114556354"
+    "output/current/STL/wall_mount.stl": "244a756310aa37b1af2ab0f160e4db7eeecd7a88fe04db5b318af8e5cc1787d3"
   }
 }

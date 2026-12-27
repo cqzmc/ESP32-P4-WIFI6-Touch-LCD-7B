@@ -149,21 +149,21 @@
   "camera_cover_depth": 12.0,
   "wall_mount_width": 152.0,
   "wall_mount_height": 88.0,
-  "wall_mount_thickness": 10.0,
-  "wall_mount_back_floor": 2.2,
-  "wall_mount_channel_depth": 7.8,
+  "wall_mount_thickness": 5.4,
+  "wall_mount_back_floor": 1.6,
+  "wall_mount_channel_depth": 4.4,
   "wall_mount_hook_y": -28.0,
   "wall_mount_screw_pattern": [
-    90.0,
+    100.0,
     60.0
   ],
-  "wall_mount_screw_size": "M4 countersunk or pan-head",
+  "wall_mount_screw_size": "M4 countersunk or pan-head (VESA 75x75, 86-box 60 mm, 100x60 mm, 100 mm keyholes)",
   "wall_mount_bottom_cable_exit": [
-    24.0,
-    7.8
+    20.0,
+    4.4
   ],
-  "wall_mount_usb_side_guide": "+X (front-left USB side), Y=-42.2..+12.0 mm",
-  "wall_mount_style": "one_piece_flush_wall_plate",
+  "wall_mount_usb_side_guide": "+X (front-left USB side), Y=-42.2..+4.0 mm -> Y=-19.5..-8.5 mm corridor",
+  "wall_mount_style": "slim_monocoque_trib_multiscene_wall_plate",
   "shell_rear_skin_recessed": 1.2,
   "shell_side_wall_thinned": 2.0,
   "shell_top_wall_thinned": 2.235,
@@ -236,5 +236,16 @@
     1.2
   ],
   "slider_tower_width": 3.6,
-  "slider_static_prebend_mm": 0.0
+  "slider_static_prebend_mm": 0.0,
+  "wall_mount_center_hole_diameter": 42.0,
+  "wall_mount_vesa_pattern": [
+    75.0,
+    75.0
+  ],
+  "wall_mount_86box_pitch_mm": [
+    57.0,
+    63.0
+  ],
+  "wall_mount_keyhole_pitch_mm": 100.0,
+  "wall_mount_clip_slot_count": 6
 }

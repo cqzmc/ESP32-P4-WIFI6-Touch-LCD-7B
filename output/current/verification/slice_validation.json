@@ -50,14 +50,14 @@
       "pass": true
     },
     "wall_mount": {
-      "input_sha256": "513537fbeab5e4c010253ba22eb76f73c34e9c60b22c07f9363d336114556354",
+      "input_sha256": "244a756310aa37b1af2ab0f160e4db7eeecd7a88fe04db5b318af8e5cc1787d3",
       "return_code": 0,
-      "layers": 78,
+      "layers": 55,
       "support_toolpath_seconds": 0,
       "warning": "",
-      "estimated_seconds": 12376,
-      "estimated_filament_g": 47.3,
-      "bridge_toolpath_seconds": 1181.3,
+      "estimated_seconds": 8707,
+      "estimated_filament_g": 28.66,
+      "bridge_toolpath_seconds": 634.5,
       "pass": true
     }
   }

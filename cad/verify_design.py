@@ -9,7 +9,11 @@ from interface import SPEC,receiver,flat_adapter as tile
 from wire_route import (wire_envelope,board_wire_envelope,board_plug_envelope,
                         BOARD_PLUG_XY,PLUG_WALL_LAND)
 from screen_geometry import glass_envelope,CAMERA,camera_cover
-from wall_mount import WALL_HOLES,FACE_Z as WM_FACE_Z,BACK_Z as WM_BACK_Z
+from wall_mount import (WALL_HOLES, KEYHOLE_X, KEYHOLE_ENTRY_Y, KEYHOLE_SEAT_Y,
+                        BOX86_X_CENTRES, BOX86_Y, BOX86_TRAVEL,
+                        TOP_SLOT_XY, TOP_SLOT_TRAVEL, CLIP_SLOTS,
+                        CENTER_HOLE_XY, CENTER_HOLE_D,
+                        FACE_Z as WM_FACE_Z, BACK_Z as WM_BACK_Z, WEB_TOP_Z as WM_WEB_TOP_Z)
 from evidence import hashes,model_sources,stl_inputs
 
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'output/current/verification'
@@ -179,24 +183,53 @@ for x in [-68,68]:
     for name,shape in [('case',body),('pedestal',stand),('wall_mount',wall_mount)]:
         # The case's own rear hole is already cut; test the whole acoustic ray.
         check(f'mic_{x}_clear_{name}',airway,shape)
-# Flush wall-mount cable channels & M4 mounting holes:
-# 1. Bottom pass-through opening (20 x 7.0 mm clear prism passes a standard USB-C plug).
-bottom_cable=box(20.,30.,7.0,0.,-34.,WM_FACE_Z+.2)
+# Slim monocoque T-rib wall-mount cable channels, central Ø42 mm hole & multi-scene mounts:
+# 1. Central Ø42 mm closed through-wall cable pass-through hole (Ø41.6 mm clear cylinder).
+center_wall_hole=cq.Solid.makeCylinder(CENTER_HOLE_D/2.-.2,WM_BACK_Z-WM_FACE_Z+4.,
+                                       cq.Vector(CENTER_HOLE_XY[0],CENTER_HOLE_XY[1],WM_FACE_Z-1.))
+check('wall_mount_center_wall_hole_open',center_wall_hole,wall_mount)
+# 2. Bottom pass-through channel (18 x 4.2 mm clear prism into central Ø42 mm hole).
+bottom_cable=box(18.,24.,4.2,0.,-34.,WM_FACE_Z+.1)
 check('wall_mount_bottom_cable_exit_open',bottom_cable,wall_mount)
 check('wall_mount_bottom_cable_exit_vs_case',bottom_cable,body)
-# 2. +X (front-left USB side) cable transition from H1/H2 ports to central bay & bottom exit.
-usb_side_shelf=box(5.5,48.,7.0,73.,-17.,WM_FACE_Z+.2)
-usb_side_in=box(72.,28.,7.0,40.,-4.5,WM_FACE_Z+.2)
+# 3. +X (front-left USB side) cable transition from H1/H2/USB-A to central Ø42 mm hole & bottom exit.
+usb_side_shelf=box(5.5,44.,4.2,73.,-19.,WM_FACE_Z+.1)
+usb_side_in=box(56.,10.,4.2,48.,-14.,WM_FACE_Z+.1)
 usb_route=usb_side_shelf.fuse(usb_side_in).fuse(bottom_cable)
 check('wall_mount_usb_side_cable_route_open',usb_route,wall_mount)
 check('wall_mount_usb_side_cable_route_vs_case',usb_route,body)
-# 3. Four M4 wall screw shafts (entering the wall) and recessed heads stay clear of wall_mount and shell.
+# 4. Six M4 mounting holes (VESA 75x75 + lower 100x60): shafts + recessed 3.2 mm heads clear plate & shell.
 screw_probes=cq.Compound.makeCompound([
     cq.Solid.makeCylinder(2.15,WM_BACK_Z-WM_FACE_Z+4.9,cq.Vector(x,y,WM_FACE_Z+.1)).fuse(
         cq.Solid.makeCylinder(4.3,3.2,cq.Vector(x,y,WM_FACE_Z+.1)))
     for x,y in WALL_HOLES])
 check('wall_mount_m4_screws_clear_plate',screw_probes,wall_mount)
 check('wall_mount_m4_screws_clear_case',screw_probes,body)
+# 5. Dual 100 mm pitch keyhole hanging slots (entry Ø9.0, 4.3 mm neck, seated Ø9.4 x 3.2 mm head).
+keyhole_probes=cq.Compound.makeCompound([
+    cq.Solid.makeCylinder(4.5,WM_BACK_Z-WM_FACE_Z+2.,cq.Vector(x,KEYHOLE_ENTRY_Y,WM_FACE_Z+.1))
+    .fuse(box(4.3,KEYHOLE_SEAT_Y-KEYHOLE_ENTRY_Y,WM_BACK_Z-WM_FACE_Z+2.,
+              x,(KEYHOLE_ENTRY_Y+KEYHOLE_SEAT_Y)/2.,WM_FACE_Z+.1))
+    .fuse(cq.Solid.makeCylinder(4.7,3.2,cq.Vector(x,KEYHOLE_SEAT_Y,WM_FACE_Z+.1)))
+    for x in KEYHOLE_X])
+check('wall_mount_keyholes_clear_plate',keyhole_probes,wall_mount)
+check('wall_mount_keyholes_clear_case',keyhole_probes,body)
+# 6. 86-box 60 mm horizontal slots (57..63 mm pitch, M4 shaft + Ø8.2 x 3.2 mm head across travel).
+box86_probes=cq.Compound.makeCompound([
+    cq.Solid.makeCylinder(2.1,WM_BACK_Z-WM_FACE_Z+2.,cq.Vector(x+dx,BOX86_Y,WM_FACE_Z+.1))
+    .fuse(cq.Solid.makeCylinder(4.1,3.2,cq.Vector(x+dx,BOX86_Y,WM_FACE_Z+.1)))
+    for x in BOX86_X_CENTRES for dx in (-BOX86_TRAVEL/2.,0.,BOX86_TRAVEL/2.)])
+check('wall_mount_86box_slots_clear_plate',box86_probes,wall_mount)
+check('wall_mount_86box_slots_clear_case',box86_probes,body)
+# 7. Top-center leveling slot (±5 mm) and all 6 snap-clip / zip-tie slots (+ 3.2 mm flush latch bay).
+aux_probes=[
+    cq.Solid.makeCylinder(2.1,WM_BACK_Z-WM_FACE_Z+2.,cq.Vector(TOP_SLOT_XY[0]+dx,TOP_SLOT_XY[1],WM_FACE_Z+.1))
+    .fuse(cq.Solid.makeCylinder(4.1,3.2,cq.Vector(TOP_SLOT_XY[0]+dx,TOP_SLOT_XY[1],WM_FACE_Z+.1)))
+    for dx in (-TOP_SLOT_TRAVEL/2.,0.,TOP_SLOT_TRAVEL/2.)]
+for cx,cy,w,h in CLIP_SLOTS:
+    aux_probes.append(rr(w-.4,h-.4,min(w-.4,h-.4)*.35,WM_FACE_Z+.1,WM_BACK_Z-WM_FACE_Z+2.,cx,cy)
+                      .fuse(box(w+2.,h+2.,3.2,cx,cy,WM_FACE_Z+.1)))
+check('wall_mount_top_slot_and_clips_clear_plate',cq.Compound.makeCompound(aux_probes),wall_mount)
 for label,dims in [('min',(99,44,20.5)),('nominal',(99.5,44.5,20.8)),('max',(100,45,21.1))]:
     w,h,d=dims;speaker=box(w,h,d,0,14,47.0-d)
     check(f'speaker_envelope_{label}',speaker,pod)
@@ -362,7 +395,7 @@ notes={'revision':'current','screen_reference':reference_notes(),
        'camera':CAMERA['camera_reference'],
        'camera_limitation':'8.5 mm head estimate from the initial prototype. Recheck lens position, field of view and flex routing on the new print.',
        'side_access':'Bed-level XY-plane flexures: 14.0 mm X torsion-bending bar with zero-prebend 3.85 mm self-centering slider fork (±2.30 mm travel) and 8.0 mm X diving-board dual keys (0.25 mm static gap, 0.75 mm travel stop). Assumed 0.25 mm key stroke and mirrored opposite slide position. Kinematic checks only, no retention force, creep or cyclic test. Assumed R1 plug bodies 16 x 8.8 mm (A) and 12 x 6 mm (C).',
-       'wall_mount':'One-piece 10 mm flush wall-mount backplate sharing the reversed lower gravity hooks (X=±62.5, Y=-28, 8 mm downward drop), broad upper support rail, four 90 x 60 mm M4 countersunk/counterbored wall holes, +X (front-left USB side) cable transition guide covering both USB-C ports, and a 24 x 7.8 mm bottom cable pass-through exit. Covers lower mounting slots with >=1 mm margin and clears both 3.2 mm microphone rays.',
+       'wall_mount':'One-piece 5.4 mm slim monocoque T-rib wall-mount backplate (1.6 mm solid deck + 5.4 mm perimeter flange & orthogonal ribs) sharing the reversed lower gravity hooks (X=±62.5, Y=-28, 8 mm drop), central Ø42 mm closed through-wall cable hole, VESA 75 x 75 mm M4 holes, 86-box 60 mm horizontal slots (57-63 mm), dual 100 mm keyhole hanging slots + matching 100 x 60 mm lower M4 holes, top-center ±5 mm leveling slot, 6 recessed snap-clip/buckle/zip-tie slots, +X USB side cable corridor (4.4 mm deep) and 20 x 4.4 mm bottom cable exit. Covers lower mounting slots with >=1 mm margin and clears both 3.2 mm microphone rays.',
        'printing':'Support disabled; geometry-audited continuous growth and short two-ended bridges.',
        'limitations':'Discrete positions, not continuous sweep, strength or fatigue simulation. No anti-lift retention is intended.',
        'physical_fit':'Maintainer physical prototype confirms glass fit and camera narrowing direction. Blended camera crown, 0.60 mm lip, integral controls, flush wall-mount backplate and other corrected features await another physical check.',

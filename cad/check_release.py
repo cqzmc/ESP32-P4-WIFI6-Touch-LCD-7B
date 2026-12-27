@@ -47,7 +47,7 @@ layer=read('support_free_geometry.json');sliced=read('slice_validation.json')
 assert set(build['parts'])==set(parts) and all(
     p['valid_CAD'] and p['watertight'] and p['solids']==1 and abs(p['z_min'])<.001
     for p in build['parts'].values())
-assert len(fit['checks'])==140 and all(p['pass'] for p in fit['checks'].values())
+assert len(fit['checks'])==146 and all(p['pass'] for p in fit['checks'].values())
 for name in ['complete_touch_fpc_and_glass_vs_case','complete_lcd_fpc_and_metal_vs_case',
              'touch_fpc_front_entry_open','lcd_fpc_front_entry_open',
              'camera_front_entry_open','camera_notch_preserves_rear_web',
@@ -63,6 +63,8 @@ for name in ['complete_touch_fpc_and_glass_vs_case','complete_lcd_fpc_and_metal_
              'wall_mount_lower_aperture_-62.5_covered_with_1mm_margin',
              'wall_mount_lower_aperture_62.5_covered_with_1mm_margin',
              'wall_mount_bottom_cable_exit_open','wall_mount_usb_side_cable_route_open',
+             'wall_mount_center_wall_hole_open','wall_mount_keyholes_clear_plate',
+             'wall_mount_86box_slots_clear_plate','wall_mount_top_slot_and_clips_clear_plate',
              'mic_-68_clear_wall_mount','mic_68_clear_wall_mount',
              'plug_recess_sidewall_is_continuous']:
     assert fit['checks'][name]['pass'],name
@@ -90,4 +92,4 @@ for report in [build,fit,layer]:
         for name,digest in report[field].items():assert manifest[name]==digest, name
 expected=json.loads((ROOT/'cad/vendor_reference.json').read_text())
 assert fit['vendor_sha256']==expected['sha256']
-print(f'RELEASE_VERIFIED: {len(manifest)} files, 4 parts, 4 X2D 3MFs, 140 fit checks, 3 module layer audits, camera notch layer audit, 4 slices')
+print(f'RELEASE_VERIFIED: {len(manifest)} files, 4 parts, 4 X2D 3MFs, 146 fit checks, 3 module layer audits, camera notch layer audit, 4 slices')
