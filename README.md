@@ -18,7 +18,7 @@ Ready-to-print **Bambu Lab X2D `.3mf`** · Universal **STL / STEP** · Parametri
   <img src="output/current/previews/hero.png" alt="ESP32-P4-WIFI6-Touch-LCD-7B Enclosure Showcase" width="100%">
 </p>
 
-<p align="center"><sub>Earlier studio concept with simulated UI. See the <a href="output/current/previews/shell.png">current bezel and port geometry</a>.</sub></p>
+<p align="center"><sub>Studio showcase (Matte Warm Stone shell + Matte Charcoal stand, simulated UI) matching the current v1.0.3 bezel, blended camera crown, and side port geometry. See <a href="output/current/previews/shell.png">CAD engineering views</a>.</sub></p>
 
 ---
 

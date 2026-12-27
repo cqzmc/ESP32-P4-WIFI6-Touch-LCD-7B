@@ -1,5 +1,5 @@
 {
-  "README.md": "51d45fef3d28c2a695c5b892058b466a5457b6ba55ca14d7a060858f436535e3",
+  "README.md": "1ebba975c5d8cde9c4a6452c628315ee123f54dc9f7f83197b6ab1f7be5cc4e5",
   "LICENSE": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
   ".gitignore": "60f241fe9c5c9d4faf040b92d61e75965a7cfe3dd42483fdb06accc240fee1a9",
   ".gitattributes": "98fa471c340ed8cac1ee109b952c5554e88d9324dacdb3ce17b728608232c961",
@@ -24,7 +24,7 @@
   "output/current/verification/print_validation.json": "b0cf711f8d7403c4874fd5074e09cbd1f2c186579074977d786124acd026cf04",
   "output/current/verification/slice_validation.json": "3b27cbe5ec7603925d4c30a40bbff960c7e0dc9efe5378d27206bc25acd456d3",
   "output/current/verification/support_free_geometry.json": "7ff5da096dfe67492e936f827aafec0885731848c7f9e0049dab277fef9084b1",
-  "output/current/previews/hero.png": "25b193335fe97f1e276efa9f7a7ce28d9408a25ad8a490190edef01e3a88aff1",
+  "output/current/previews/hero.png": "d4615b7d9094fa74172908ff1c5f579c4cec2d2f889ab8138424c27d54fd3164",
   "output/current/previews/overview.png": "ee3102a75a5bf414e3c0f21e62d12094e4f8e7dedac189c8ea5039690e0631c7",
   "output/current/previews/front.png": "32c61e5fc1a9b7128ff2425aba86b7480a2a4adcf89d13e603866e80653809be",
   "output/current/previews/shell.png": "9e2ed2ebce3e86cd9133e15621e76844464aa2f191f7345eed1509519a9b6186",
